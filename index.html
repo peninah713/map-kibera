@@ -61,10 +61,10 @@
     }
 
     .site-header {
-      position: absolute;
+      position: relative;
       z-index: 10;
-      inset: 0 0 auto;
       color: white;
+      background: #12352e;
     }
 
     .nav-wrap {
@@ -130,6 +130,55 @@
       cursor: pointer;
     }
 
+    /* Animated strip under the navigation */
+    .strip {
+      overflow: hidden;
+      padding: 18px 0;
+      background: #12352e;
+    }
+
+    .strip-track {
+      display: flex;
+      width: max-content;
+      animation: strip-scroll 40s linear infinite;
+    }
+
+    .strip:hover .strip-track { animation-play-state: paused; }
+
+    .strip-tile {
+      position: relative;
+      flex: 0 0 auto;
+      width: 230px;
+      height: 150px;
+      margin: 0 16px 0 0;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #dce9df;
+    }
+
+    .strip-tile svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .strip-tile figcaption {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.93);
+      color: var(--ink);
+      font-size: .75rem;
+      font-weight: 750;
+    }
+
+    @keyframes strip-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
     .hero {
       min-height: 690px;
       display: flex;
@@ -156,7 +205,7 @@
       position: relative;
       z-index: 1;
       max-width: 760px;
-      padding: 155px 0 175px;
+      padding: 90px 0 115px;
     }
 
     .hero .eyebrow { color: var(--lime); }
@@ -212,66 +261,8 @@
 
     .button-outline:hover { background: rgba(255,255,255,.12); }
 
-    /* Floating gallery */
-    .floating-gallery {
-      position: relative;
-      z-index: 5;
-      margin-top: -120px;
-      padding-bottom: 60px;
-      background: linear-gradient(transparent 120px, var(--cream) 120px);
-    }
-
-    .float-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      align-items: end;
-    }
-
-    .float-card {
-      --r: 0deg;
-      position: relative;
-      margin: 0;
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      border: 5px solid white;
-      border-radius: var(--radius);
-      background: #dce9df;
-      box-shadow: var(--shadow);
-      transform: rotate(var(--r));
-      animation: float 7s ease-in-out infinite;
-    }
-
-    .float-card img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .float-card figcaption {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.93);
-      font-size: .78rem;
-      font-weight: 750;
-    }
-
-    .f1 { --r: -2deg; }
-    .f2 { --r: 1.5deg; margin-bottom: 36px; animation-delay: -2s; }
-    .f3 { --r: -1deg; animation-delay: -4s; }
-    .f4 { --r: 2deg; margin-bottom: 26px; animation-delay: -1s; }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(var(--r)); }
-      50%      { transform: translateY(-14px) rotate(var(--r)); }
-    }
-
     .intro {
-      padding: 30px 0 68px;
+      padding: 78px 0 68px;
       background: var(--cream);
     }
 
@@ -571,13 +562,6 @@
       .nav-links a { padding: 12px; }
       .nav-links .nav-contact { margin-top: 5px; text-align: center; }
 
-      .float-grid { grid-template-columns: 1fr 1fr; }
-      .floating-gallery {
-        margin-top: -80px;
-        background: linear-gradient(transparent 80px, var(--cream) 80px);
-      }
-      .f2, .f4 { margin-bottom: 0; }
-
       .intro-grid, .map-layout { grid-template-columns: 1fr; gap: 22px; }
       .cards { grid-template-columns: 1fr 1fr; }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
@@ -588,7 +572,7 @@
     @media (max-width: 560px) {
       .container { width: min(100% - 28px, var(--max-width)); }
       .hero { min-height: 650px; background-position: 58% center; }
-      .hero-content { padding: 130px 0 130px; }
+      .hero-content { padding: 80px 0 90px; }
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 245px; }
       .media-header { align-items: flex-start; flex-direction: column; }
@@ -604,7 +588,8 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
-      .float-card { animation: none; }
+      .strip-track { animation: none; }
+      .strip { overflow-x: auto; }
     }
   </style>
 </head>
@@ -631,6 +616,109 @@
     </div>
   </header>
 
+  <div class="strip" aria-label="Our work in pictures">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#254a3d"/><stop offset="1" stop-color="#d9ec8b"/>
+        </linearGradient>
+
+        <g id="art-map">
+          <rect width="400" height="500" fill="#d9ec8b"/>
+          <path d="M0 120H400M0 250H400M0 380H400M100 0V500M230 0V500M330 0V500" stroke="#b9d062" stroke-width="3" fill="none"/>
+          <path d="M-20 430C120 330 200 400 300 280S420 180 430 150" stroke="#176c53" stroke-width="14" fill="none" stroke-linecap="round" opacity=".35"/>
+          <path fill="#176c53" d="M200 150c-32 0-56 24-56 56 0 42 56 100 56 100s56-58 56-100c0-32-24-56-56-56z"/>
+          <path fill="#176c53" opacity=".75" d="M95 300c-18 0-32 14-32 32 0 24 32 58 32 58s32-34 32-58c0-18-14-32-32-32z"/>
+          <path fill="#176c53" opacity=".6" d="M310 330c-14 0-26 12-26 26 0 20 26 48 26 48s26-28 26-48c0-14-12-26-26-26z"/>
+          <circle cx="200" cy="206" r="20" fill="#fff"/>
+          <circle cx="95" cy="332" r="12" fill="#fff"/>
+          <circle cx="310" cy="356" r="10" fill="#fff"/>
+        </g>
+
+        <g id="art-media">
+          <rect width="400" height="500" fill="#18332e"/>
+          <circle cx="330" cy="90" r="120" fill="#176c53" opacity=".55"/>
+          <circle cx="50" cy="450" r="140" fill="#10513f"/>
+          <rect x="70" y="190" width="190" height="130" rx="22" fill="#d9ec8b"/>
+          <path d="M270 235L345 195V315L270 275Z" fill="#d9ec8b"/>
+          <circle cx="165" cy="255" r="40" fill="#18332e"/>
+          <circle cx="165" cy="255" r="22" fill="#176c53"/>
+          <circle cx="105" cy="218" r="8" fill="#e5483b"/>
+          <rect x="150" y="320" width="30" height="50" fill="#d9ec8b"/>
+          <rect x="115" y="368" width="100" height="12" rx="6" fill="#d9ec8b"/>
+        </g>
+
+        <g id="art-advocacy">
+          <rect width="400" height="500" fill="#176c53"/>
+          <circle cx="320" cy="80" r="110" fill="#d9ec8b" opacity=".25"/>
+          <path d="M110 190L250 130V300L110 250Z" fill="#d9ec8b"/>
+          <rect x="70" y="190" width="55" height="60" rx="10" fill="#f8f8f2"/>
+          <rect x="258" y="170" width="14" height="90" rx="7" fill="#d9ec8b"/>
+          <path d="M290 160q30 40 0 90M315 140q48 65 0 130" stroke="#d9ec8b" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <g fill="#f8f8f2">
+            <circle cx="90" cy="385" r="26"/><path d="M50 500c0-60 20-85 40-85s40 25 40 85z"/>
+            <circle cx="200" cy="370" r="30"/><path d="M155 500c0-70 22-98 45-98s45 28 45 98z"/>
+            <circle cx="312" cy="385" r="26"/><path d="M272 500c0-60 20-85 40-85s40 25 40 85z"/>
+          </g>
+        </g>
+
+        <g id="art-kibera">
+          <rect width="400" height="500" fill="url(#sky)"/>
+          <circle cx="280" cy="230" r="60" fill="#f8f8f2" opacity=".9"/>
+          <g fill="#10513f">
+            <path d="M0 400L40 350L80 400V500H0z"/>
+            <path d="M70 420L120 360L170 420V500H70z"/>
+            <path d="M160 390L215 330L270 390V500H160z"/>
+            <path d="M255 425L305 365L355 425V500H255z"/>
+            <path d="M340 400L380 350L420 400V500H340z"/>
+          </g>
+          <g fill="#d9ec8b">
+            <rect x="105" y="430" width="16" height="22"/><rect x="200" y="410" width="16" height="22"/>
+            <rect x="290" y="440" width="16" height="22"/><rect x="30" y="420" width="14" height="20"/>
+          </g>
+        </g>
+      </defs>
+    </svg>
+
+    <div class="strip-track">
+      <!-- Set 1 -->
+      <figure class="strip-tile">
+        <svg viewBox="0 90 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map with location pins"><use href="#art-map"/></svg>
+        <figcaption>Citizen mapping</figcaption>
+      </figure>
+      <figure class="strip-tile">
+        <svg viewBox="0 90 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Video camera"><use href="#art-media"/></svg>
+        <figcaption>Citizen media</figcaption>
+      </figure>
+      <figure class="strip-tile">
+        <svg viewBox="0 90 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="People gathered with a megaphone"><use href="#art-advocacy"/></svg>
+        <figcaption>Citizen advocacy</figcaption>
+      </figure>
+      <figure class="strip-tile">
+        <svg viewBox="0 90 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Rooftops at sunset"><use href="#art-kibera"/></svg>
+        <figcaption>Kibera</figcaption>
+      </figure>
+
+      <!-- Set 2: duplicate for a seamless loop -->
+      <figure class="strip-tile" aria-hidden="true">
+        <svg viewBox="0 90 400 300" preserveAspectRatio="xMidYMid slice"><use href="#art-map"/></svg>
+        <figcaption>Citizen mapping</figcaption>
+      </figure>
+      <figure class="strip-tile" aria-hidden="true">
+        <svg viewBox="0 90 400 300" preserveAspectRatio="xMidYMid slice"><use href="#art-media"/></svg>
+        <figcaption>Citizen media</figcaption>
+      </figure>
+      <figure class="strip-tile" aria-hidden="true">
+        <svg viewBox="0 90 400 300" preserveAspectRatio="xMidYMid slice"><use href="#art-advocacy"/></svg>
+        <figcaption>Citizen advocacy</figcaption>
+      </figure>
+      <figure class="strip-tile" aria-hidden="true">
+        <svg viewBox="0 90 400 300" preserveAspectRatio="xMidYMid slice"><use href="#art-kibera"/></svg>
+        <figcaption>Kibera</figcaption>
+      </figure>
+    </div>
+  </div>
+
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
@@ -646,27 +734,6 @@
             <a class="button button-outline" href="/about">About Map Kibera</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="floating-gallery" aria-label="Community photos">
-      <div class="container float-grid">
-        <figure class="float-card f1">
-          <img src="/img/gallery/mapping.jpg" alt="Residents mapping their neighborhood" loading="lazy">
-          <figcaption>Citizen mapping</figcaption>
-        </figure>
-        <figure class="float-card f2">
-          <img src="/img/gallery/media.jpg" alt="Community journalists filming" loading="lazy">
-          <figcaption>Citizen media</figcaption>
-        </figure>
-        <figure class="float-card f3">
-          <img src="/img/gallery/advocacy.jpg" alt="Community meeting in Kibera" loading="lazy">
-          <figcaption>Citizen advocacy</figcaption>
-        </figure>
-        <figure class="float-card f4">
-          <img src="/img/gallery/kibera.jpg" alt="Aerial view of Kibera" loading="lazy">
-          <figcaption>Kibera</figcaption>
-        </figure>
       </div>
     </section>
 
