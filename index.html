@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12352e">
+  <meta name="theme-color" content="#0a0a0a">
 
   <title>Map Kibera — Making the Invisible Visible</title>
   <meta name="description" content="Map Kibera works with communities in Kibera, Mathare, and Mukuru through citizen mapping, media, and advocacy.">
@@ -16,15 +16,16 @@
 
   <style>
     :root {
-      --ink: #18332e;
-      --muted: #5e6e69;
-      --green: #176c53;
-      --green-dark: #10513f;
-      --lime: #d9ec8b;
-      --cream: #f8f8f2;
+      --ink: #111111;
+      --black: #0a0a0a;
+      --muted: #5f5b4d;
+      --yellow: #ffd400;
+      --yellow-soft: #fff3a8;
+      --gold: #8a6d00;
+      --cream: #faf8ee;
       --white: #fff;
-      --line: #e5e9e3;
-      --shadow: 0 20px 55px rgba(24, 51, 46, .13);
+      --line: #ece8d6;
+      --shadow: 0 20px 55px rgba(0, 0, 0, .14);
       --radius: 22px;
       --max-width: 1160px;
     }
@@ -55,7 +56,7 @@
 
     .eyebrow {
       margin: 0 0 12px;
-      color: var(--green);
+      color: var(--gold);
       font-size: .76rem;
       font-weight: 800;
       letter-spacing: .14em;
@@ -64,10 +65,10 @@
 
     /* Header */
     .site-header {
-      position: relative;
+      position: absolute;
       z-index: 10;
+      inset: 0 0 auto;
       color: white;
-      background: #12352e;
     }
 
     .nav-wrap {
@@ -96,8 +97,8 @@
       display: grid;
       place-items: center;
       border-radius: 12px;
-      color: var(--ink);
-      background: var(--lime);
+      color: var(--black);
+      background: var(--yellow);
       font-size: 1.2rem;
     }
 
@@ -108,18 +109,24 @@
     }
 
     .nav-links a {
-      color: rgba(255,255,255,.9);
+      color: rgba(255,255,255,.92);
       font-size: .92rem;
       font-weight: 650;
       text-decoration: none;
     }
 
-    .nav-links a:hover { color: var(--lime); }
+    .nav-links a:hover { color: var(--yellow); }
 
     .nav-links .nav-contact {
       padding: 10px 17px;
-      border: 1px solid rgba(255,255,255,.65);
+      border: 1px solid var(--yellow);
       border-radius: 999px;
+      color: var(--yellow);
+    }
+
+    .nav-links .nav-contact:hover {
+      background: var(--yellow);
+      color: var(--black);
     }
 
     .menu-toggle {
@@ -133,116 +140,71 @@
       cursor: pointer;
     }
 
-    /* Animated photo strip */
-    .strip {
-      overflow: hidden;
-      padding: 28px 0 32px;
-      background:
-        radial-gradient(900px 220px at 50% 0, rgba(217,236,139,.10), transparent 70%),
-        #12352e;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-              mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-    }
-
-    .strip-track {
-      display: flex;
-      width: max-content;
-      animation: strip-scroll 55s linear infinite;
-    }
-
-    .strip:hover .strip-track { animation-play-state: paused; }
-
-    .strip-tile {
-      position: relative;
-      flex: 0 0 auto;
-      width: 300px;
-      height: 200px;
-      margin: 0 18px 0 0;
-      overflow: hidden;
-      border: 3px solid rgba(255,255,255,.9);
-      border-radius: 20px;
-      background: #1d4a3d;
-      box-shadow: 0 14px 30px rgba(0,0,0,.28);
-      transition: transform .35s ease, box-shadow .35s ease;
-    }
-
-    .strip-tile:nth-child(even) { transform: translateY(10px); }
-
-    .strip-tile:hover {
-      transform: translateY(-6px) scale(1.03);
-      box-shadow: 0 22px 44px rgba(0,0,0,.4);
-    }
-
-    .strip-tile img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .6s ease;
-    }
-
-    .strip-tile:hover img { transform: scale(1.1); }
-
-    .strip-tile::after {
-      content: "";
-      position: absolute;
-      inset: 45% 0 0;
-      background: linear-gradient(transparent, rgba(8,31,26,.7));
-      pointer-events: none;
-    }
-
-    .strip-tile figcaption {
-      position: absolute;
-      z-index: 1;
-      left: 14px;
-      bottom: 14px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: var(--lime);
-      color: var(--ink);
-      font-size: .76rem;
-      font-weight: 800;
-      transition: transform .3s ease;
-    }
-
-    .strip-tile:hover figcaption { transform: translateY(-4px); }
-
-    @keyframes strip-scroll {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-33.3333%); }
-    }
-
-    /* Hero */
+    /* Hero with animated photo background */
     .hero {
-      min-height: 690px;
+      min-height: 760px;
       display: flex;
       align-items: center;
       position: relative;
       overflow: hidden;
+      isolation: isolate;
       color: white;
-      background:
-        linear-gradient(90deg, rgba(9,36,31,.88) 0%, rgba(9,36,31,.62) 52%, rgba(9,36,31,.22) 100%),
-        url("/img/banners/8638772360_23929db93f_b.jpg") center 46% / cover,
-        #254a3d;
+      background: var(--black);
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: hero-slide 24s linear infinite;
+    }
+
+    .hero-slide.s1 { background-image: url("1.jpg"); }
+    .hero-slide.s2 { background-image: url("2.jpg"); animation-delay: 6s; }
+    .hero-slide.s3 { background-image: url("3.jpg"); animation-delay: 12s; }
+    .hero-slide.s4 { background-image: url("4.jpg"); animation-delay: 18s; }
+
+    @keyframes hero-slide {
+      0%   { opacity: 0; transform: scale(1); }
+      6%   { opacity: 1; }
+      25%  { opacity: 1; }
+      31%  { opacity: 0; transform: scale(1.12); }
+      100% { opacity: 0; transform: scale(1.12); }
+    }
+
+    /* Dark overlay keeps the text readable over any photo */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.66) 52%, rgba(0,0,0,.34) 100%);
     }
 
     .hero::after {
       content: "";
       position: absolute;
       inset: auto 0 0;
-      height: 110px;
-      background: linear-gradient(transparent, rgba(8, 31, 26, .25));
-      pointer-events: none;
+      height: 6px;
+      background: var(--yellow);
     }
 
     .hero-content {
       position: relative;
       z-index: 1;
       max-width: 760px;
-      padding: 90px 0 115px;
+      padding: 155px 0 115px;
     }
 
-    .hero .eyebrow { color: var(--lime); }
+    .hero .eyebrow { color: var(--yellow); }
 
     h1 {
       max-width: 760px;
@@ -255,7 +217,7 @@
     .hero-copy {
       max-width: 610px;
       margin: 25px 0 30px;
-      color: rgba(255,255,255,.87);
+      color: rgba(255,255,255,.88);
       font-size: clamp(1.05rem, 2vw, 1.25rem);
     }
 
@@ -271,11 +233,11 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      padding: 12px 20px;
+      padding: 12px 22px;
       border: 1px solid transparent;
       border-radius: 999px;
-      background: var(--lime);
-      color: var(--ink);
+      background: var(--yellow);
+      color: var(--black);
       font-size: .92rem;
       font-weight: 800;
       text-decoration: none;
@@ -284,16 +246,18 @@
 
     .button:hover {
       transform: translateY(-2px);
-      background: #e7f5ad;
+      background: #ffe34d;
     }
 
     .button-outline {
       color: white;
-      border-color: rgba(255,255,255,.65);
+      border-color: rgba(255,255,255,.7);
       background: transparent;
     }
 
-    .button-outline:hover { background: rgba(255,255,255,.12); }
+    .button-outline:hover {
+      background: rgba(255,255,255,.14);
+    }
 
     /* Intro */
     .intro {
@@ -322,10 +286,12 @@
     }
 
     .intro-copy a {
-      color: var(--green);
+      color: var(--ink);
       font-weight: 750;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
+      text-decoration: underline;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
     }
 
     /* Work */
@@ -356,12 +322,13 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: white;
-      box-shadow: 0 4px 18px rgba(24,51,46,.035);
-      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 18px rgba(0,0,0,.04);
+      transition: transform .2s, box-shadow .2s, border-color .2s;
     }
 
     .card:hover {
       transform: translateY(-5px);
+      border-color: var(--yellow);
       box-shadow: var(--shadow);
     }
 
@@ -371,7 +338,8 @@
       display: grid;
       place-items: center;
       border-radius: 15px;
-      background: #edf4d8;
+      background: var(--black);
+      color: var(--yellow);
       font-size: 1.35rem;
     }
 
@@ -390,12 +358,17 @@
     .text-link {
       margin-top: auto;
       padding-top: 22px;
-      color: var(--green);
+      color: var(--ink);
       font-weight: 800;
       text-decoration: none;
     }
 
-    .text-link:hover { text-decoration: underline; }
+    .text-link:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
 
     /* Map */
     .map-section {
@@ -422,11 +395,10 @@
     }
 
     .location-list li {
-      padding: 7px 12px;
-      border: 1px solid #dce5d9;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: white;
-      color: var(--ink);
+      background: var(--black);
+      color: var(--yellow);
       font-size: .86rem;
       font-weight: 700;
     }
@@ -434,10 +406,10 @@
     #map {
       height: 390px;
       overflow: hidden;
-      border: 6px solid white;
+      border: 6px solid var(--black);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      background: #dce9df;
+      background: #e8e8e8;
     }
 
     /* Media */
@@ -462,8 +434,9 @@
       overflow: hidden;
       width: 100%;
       aspect-ratio: 16 / 9;
+      border: 6px solid var(--black);
       border-radius: var(--radius);
-      background: #173d32;
+      background: var(--black);
       box-shadow: var(--shadow);
     }
 
@@ -478,8 +451,9 @@
     /* Newsletter */
     .newsletter {
       padding: 55px 0;
-      background: var(--green-dark);
+      background: #151515;
       color: white;
+      border-top: 4px solid var(--yellow);
     }
 
     .newsletter-inner {
@@ -496,10 +470,10 @@
 
     .newsletter p {
       margin: 10px 0 0;
-      color: rgba(255,255,255,.75);
+      color: rgba(255,255,255,.72);
     }
 
-    .newsletter .eyebrow { color: var(--lime); }
+    .newsletter .eyebrow { color: var(--yellow); }
 
     .newsletter-form {
       display: flex;
@@ -531,7 +505,7 @@
     .site-footer {
       padding: 55px 0 25px;
       color: rgba(255,255,255,.78);
-      background: #102d27;
+      background: var(--black);
     }
 
     .footer-grid {
@@ -549,7 +523,7 @@
 
     .footer-column h3 {
       margin: 0 0 14px;
-      color: white;
+      color: var(--yellow);
       font-size: .91rem;
     }
 
@@ -557,12 +531,12 @@
       display: block;
       width: fit-content;
       margin: 8px 0;
-      color: rgba(255,255,255,.65);
+      color: rgba(255,255,255,.68);
       font-size: .86rem;
       text-decoration: none;
     }
 
-    .footer-column a:hover { color: var(--lime); }
+    .footer-column a:hover { color: var(--yellow); }
 
     .footer-bottom {
       display: flex;
@@ -575,7 +549,7 @@
     }
 
     :focus-visible {
-      outline: 3px solid #b9dc56;
+      outline: 3px solid var(--yellow);
       outline-offset: 4px;
     }
 
@@ -608,7 +582,7 @@
         padding: 12px;
         border: 1px solid rgba(255,255,255,.2);
         border-radius: 16px;
-        background: #12352e;
+        background: var(--black);
         box-shadow: var(--shadow);
       }
 
@@ -626,10 +600,8 @@
 
     @media (max-width: 560px) {
       .container { width: min(100% - 28px, var(--max-width)); }
-      .strip { padding: 20px 0 24px; }
-      .strip-tile { width: 220px; height: 150px; margin-right: 14px; }
-      .hero { min-height: 650px; background-position: 58% center; }
-      .hero-content { padding: 80px 0 90px; }
+      .hero { min-height: 680px; }
+      .hero-content { padding: 130px 0 90px; }
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 245px; }
       .media-header { align-items: flex-start; flex-direction: column; }
@@ -645,8 +617,8 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
-      .strip-track { animation: none; }
-      .strip { overflow-x: auto; }
+      .hero-slide { animation: none; }
+      .hero-slide.s1 { opacity: 1; }
       .js .reveal { opacity: 1; transform: none; }
     }
   </style>
@@ -674,66 +646,15 @@
     </div>
   </header>
 
-  <div class="strip" aria-label="Our work in pictures">
-    <div class="strip-track">
-      <!-- Set 1 -->
-      <figure class="strip-tile">
-        <img src="1.jpg" alt="Community mapping in Kibera" width="300" height="200">
-        <figcaption>Citizen mapping</figcaption>
-      </figure>
-      <figure class="strip-tile">
-        <img src="2.jpg" alt="Community media in Kibera" width="300" height="200">
-        <figcaption>Citizen media</figcaption>
-      </figure>
-      <figure class="strip-tile">
-        <img src="3.jpg" alt="Community advocacy in Kibera" width="300" height="200">
-        <figcaption>Citizen advocacy</figcaption>
-      </figure>
-      <figure class="strip-tile">
-        <img src="4.jpg" alt="Kibera neighborhood" width="300" height="200">
-        <figcaption>Kibera</figcaption>
-      </figure>
-
-      <!-- Set 2 (loop copy) -->
-      <figure class="strip-tile" aria-hidden="true">
-        <img src="1.jpg" alt="" width="300" height="200">
-        <figcaption>Citizen mapping</figcaption>
-      </figure>
-      <figure class="strip-tile" aria-hidden="true">
-        <img src="2.jpg" alt="" width="300" height="200">
-        <figcaption>Citizen media</figcaption>
-      </figure>
-      <figure class="strip-tile" aria-hidden="true">
-        <img src="3.jpg" alt="" width="300" height="200">
-        <figcaption>Citizen advocacy</figcaption>
-      </figure>
-      <figure class="strip-tile" aria-hidden="true">
-        <img src="4.jpg" alt="" width="300" height="200">
-        <figcaption>Kibera</figcaption>
-      </figure>
-
-      <!-- Set 3 (loop copy) -->
-      <figure class="strip-tile" aria-hidden="true">
-        <img src="1.jpg" alt="" width="300" height="200">
-        <figcaption>Citizen mapping</figcaption>
-      </figure>
-      <figure class="strip-tile" aria-hidden="true">
-        <img src="2.jpg" alt="" width="300" height="200">
-        <figcaption>Citizen media</figcaption>
-      </figure>
-      <figure class="strip-tile" aria-hidden="true">
-        <img src="3.jpg" alt="" width="300" height="200">
-        <figcaption>Citizen advocacy</figcaption>
-      </figure>
-      <figure class="strip-tile" aria-hidden="true">
-        <img src="4.jpg" alt="" width="300" height="200">
-        <figcaption>Kibera</figcaption>
-      </figure>
-    </div>
-  </div>
-
   <main>
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide s1"></div>
+        <div class="hero-slide s2"></div>
+        <div class="hero-slide s3"></div>
+        <div class="hero-slide s4"></div>
+      </div>
+
       <div class="container">
         <div class="hero-content">
           <p class="eyebrow">Community-led change in Nairobi</p>
