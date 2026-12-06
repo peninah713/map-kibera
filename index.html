@@ -41,6 +41,11 @@
 
     a { color: inherit; }
 
+    .sr-only {
+      position: absolute;
+      left: -9999px;
+    }
+
     .container {
       width: min(var(--max-width), calc(100% - 40px));
       margin-inline: auto;
@@ -151,7 +156,7 @@
       position: relative;
       z-index: 1;
       max-width: 760px;
-      padding: 155px 0 115px;
+      padding: 155px 0 175px;
     }
 
     .hero .eyebrow { color: var(--lime); }
@@ -207,8 +212,66 @@
 
     .button-outline:hover { background: rgba(255,255,255,.12); }
 
+    /* Floating gallery */
+    .floating-gallery {
+      position: relative;
+      z-index: 5;
+      margin-top: -120px;
+      padding-bottom: 60px;
+      background: linear-gradient(transparent 120px, var(--cream) 120px);
+    }
+
+    .float-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      align-items: end;
+    }
+
+    .float-card {
+      --r: 0deg;
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border: 5px solid white;
+      border-radius: var(--radius);
+      background: #dce9df;
+      box-shadow: var(--shadow);
+      transform: rotate(var(--r));
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .float-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .float-card figcaption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.93);
+      font-size: .78rem;
+      font-weight: 750;
+    }
+
+    .f1 { --r: -2deg; }
+    .f2 { --r: 1.5deg; margin-bottom: 36px; animation-delay: -2s; }
+    .f3 { --r: -1deg; animation-delay: -4s; }
+    .f4 { --r: 2deg; margin-bottom: 26px; animation-delay: -1s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(var(--r)); }
+      50%      { transform: translateY(-14px) rotate(var(--r)); }
+    }
+
     .intro {
-      padding: 78px 0 68px;
+      padding: 30px 0 68px;
       background: var(--cream);
     }
 
@@ -406,6 +469,8 @@
       color: rgba(255,255,255,.75);
     }
 
+    .newsletter .eyebrow { color: var(--lime); }
+
     .newsletter-form {
       display: flex;
       width: min(100%, 440px);
@@ -506,6 +571,13 @@
       .nav-links a { padding: 12px; }
       .nav-links .nav-contact { margin-top: 5px; text-align: center; }
 
+      .float-grid { grid-template-columns: 1fr 1fr; }
+      .floating-gallery {
+        margin-top: -80px;
+        background: linear-gradient(transparent 80px, var(--cream) 80px);
+      }
+      .f2, .f4 { margin-bottom: 0; }
+
       .intro-grid, .map-layout { grid-template-columns: 1fr; gap: 22px; }
       .cards { grid-template-columns: 1fr 1fr; }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
@@ -516,7 +588,7 @@
     @media (max-width: 560px) {
       .container { width: min(100% - 28px, var(--max-width)); }
       .hero { min-height: 650px; background-position: 58% center; }
-      .hero-content { padding: 130px 0 90px; }
+      .hero-content { padding: 130px 0 130px; }
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 245px; }
       .media-header { align-items: flex-start; flex-direction: column; }
@@ -532,6 +604,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
+      .float-card { animation: none; }
     }
   </style>
 </head>
@@ -552,7 +625,7 @@
         <a href="/work">Our Work</a>
         <a href="/theme">Themes</a>
         <a href="/about">About</a>
-        <a href="http://mapkibera.org/blog">Blog</a>
+        <a href="https://mapkibera.org/blog">Blog</a>
         <a class="nav-contact" href="/about/contact">Get in touch</a>
       </nav>
     </div>
@@ -573,6 +646,27 @@
             <a class="button button-outline" href="/about">About Map Kibera</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="floating-gallery" aria-label="Community photos">
+      <div class="container float-grid">
+        <figure class="float-card f1">
+          <img src="/img/gallery/mapping.jpg" alt="Residents mapping their neighborhood" loading="lazy">
+          <figcaption>Citizen mapping</figcaption>
+        </figure>
+        <figure class="float-card f2">
+          <img src="/img/gallery/media.jpg" alt="Community journalists filming" loading="lazy">
+          <figcaption>Citizen media</figcaption>
+        </figure>
+        <figure class="float-card f3">
+          <img src="/img/gallery/advocacy.jpg" alt="Community meeting in Kibera" loading="lazy">
+          <figcaption>Citizen advocacy</figcaption>
+        </figure>
+        <figure class="float-card f4">
+          <img src="/img/gallery/kibera.jpg" alt="Aerial view of Kibera" loading="lazy">
+          <figcaption>Kibera</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -671,12 +765,12 @@
     <section class="newsletter">
       <div class="container newsletter-inner">
         <div>
-          <p class="eyebrow" style="color: var(--lime)">Stay connected</p>
+          <p class="eyebrow">Stay connected</p>
           <h2>Get updates from Map Kibera.</h2>
           <p>News and stories from our community work.</p>
         </div>
-        <form class="newsletter-form" action="http://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d" method="post" target="_blank">
-          <label class="sr-only" for="email" style="position:absolute;left:-9999px">Email address</label>
+        <form class="newsletter-form" action="https://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d" method="post" target="_blank">
+          <label class="sr-only" for="email">Email address</label>
           <input id="email" type="email" name="EMAIL" placeholder="Your email address" required>
           <button class="button" type="submit">Subscribe</button>
         </form>
@@ -725,7 +819,7 @@
 
         <div class="footer-column">
           <h3>Follow along</h3>
-          <a href="http://mapkibera.org/blog">Read our blog</a>
+          <a href="https://mapkibera.org/blog">Read our blog</a>
           <a href="https://twitter.com/mapkibera" target="_blank" rel="noopener noreferrer">Follow on X / Twitter</a>
           <a href="/about/contact">Get in touch</a>
         </div>
