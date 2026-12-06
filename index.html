@@ -20,12 +20,12 @@
       --ink: #111111;
       --black: #0a0a0a;
       --muted: #5f5b4d;
-      --yellow: #ffd400;
-      --yellow-soft: #fff3a8;
-      --gold: #8a6d00;
-      --cream: #faf8ee;
+      --orange: #ff7a00;
+      --orange-soft: #ffe0c2;
+      --orange-dark: #a94e00;
+      --cream: #faf8f3;
       --white: #fff;
-      --line: #ece8d6;
+      --line: #ece5dc;
       --shadow: 0 20px 55px rgba(0, 0, 0, .14);
       --radius: 22px;
       --max-width: 1160px;
@@ -57,7 +57,7 @@
 
     .eyebrow {
       margin: 0 0 12px;
-      color: var(--gold);
+      color: var(--orange-dark);
       font-size: .76rem;
       font-weight: 800;
       letter-spacing: .14em;
@@ -119,17 +119,17 @@
       text-decoration: none;
     }
 
-    .nav-links a:hover { color: var(--yellow); }
+    .nav-links a:hover { color: var(--orange); }
 
     .nav-links .nav-contact {
       padding: 10px 17px;
-      border: 1px solid var(--yellow);
+      border: 1px solid var(--orange);
       border-radius: 999px;
-      color: var(--yellow);
+      color: var(--orange);
     }
 
     .nav-links .nav-contact:hover {
-      background: var(--yellow);
+      background: var(--orange);
       color: var(--black);
     }
 
@@ -144,7 +144,7 @@
       cursor: pointer;
     }
 
-    /* Hero with animated photo background */
+    /* Hero */
     .hero {
       min-height: 760px;
       display: flex;
@@ -184,7 +184,6 @@
       100% { opacity: 0; transform: scale(1.12); }
     }
 
-    /* Dark overlay keeps the text readable over any photo */
     .hero::before {
       content: "";
       position: absolute;
@@ -198,7 +197,7 @@
       position: absolute;
       inset: auto 0 0;
       height: 6px;
-      background: var(--yellow);
+      background: var(--orange);
     }
 
     .hero-content {
@@ -208,7 +207,7 @@
       padding: 155px 0 115px;
     }
 
-    .hero .eyebrow { color: var(--yellow); }
+    .hero .eyebrow { color: var(--orange); }
 
     h1 {
       max-width: 760px;
@@ -240,7 +239,7 @@
       padding: 12px 22px;
       border: 1px solid transparent;
       border-radius: 999px;
-      background: var(--yellow);
+      background: var(--orange);
       color: var(--black);
       font-size: .92rem;
       font-weight: 800;
@@ -250,7 +249,7 @@
 
     .button:hover {
       transform: translateY(-2px);
-      background: #ffe34d;
+      background: #ff9740;
     }
 
     .button-outline {
@@ -293,7 +292,7 @@
       color: var(--ink);
       font-weight: 750;
       text-decoration: underline;
-      text-decoration-color: var(--yellow);
+      text-decoration-color: var(--orange);
       text-decoration-thickness: 3px;
       text-underline-offset: 4px;
     }
@@ -332,7 +331,7 @@
 
     .card:hover {
       transform: translateY(-5px);
-      border-color: var(--yellow);
+      border-color: var(--orange);
       box-shadow: var(--shadow);
     }
 
@@ -343,7 +342,7 @@
       place-items: center;
       border-radius: 15px;
       background: var(--black);
-      color: var(--yellow);
+      color: var(--orange);
       font-size: 1.35rem;
     }
 
@@ -369,7 +368,7 @@
 
     .text-link:hover {
       text-decoration: underline;
-      text-decoration-color: var(--yellow);
+      text-decoration-color: var(--orange);
       text-decoration-thickness: 3px;
       text-underline-offset: 4px;
     }
@@ -402,7 +401,7 @@
       padding: 7px 14px;
       border-radius: 999px;
       background: var(--black);
-      color: var(--yellow);
+      color: var(--orange);
       font-size: .86rem;
       font-weight: 700;
     }
@@ -457,7 +456,7 @@
       padding: 55px 0;
       background: #151515;
       color: white;
-      border-top: 4px solid var(--yellow);
+      border-top: 4px solid var(--orange);
     }
 
     .newsletter-inner {
@@ -477,7 +476,7 @@
       color: rgba(255,255,255,.72);
     }
 
-    .newsletter .eyebrow { color: var(--yellow); }
+    .newsletter .eyebrow { color: var(--orange); }
 
     .newsletter-form {
       display: flex;
@@ -528,7 +527,7 @@
 
     .footer-column h3 {
       margin: 0 0 14px;
-      color: var(--yellow);
+      color: var(--orange);
       font-size: .91rem;
     }
 
@@ -541,7 +540,7 @@
       text-decoration: none;
     }
 
-    .footer-column a:hover { color: var(--yellow); }
+    .footer-column a:hover { color: var(--orange); }
 
     .footer-bottom {
       display: flex;
@@ -554,7 +553,7 @@
     }
 
     :focus-visible {
-      outline: 3px solid var(--yellow);
+      outline: 3px solid var(--orange);
       outline-offset: 4px;
     }
 
@@ -592,7 +591,6 @@
       }
 
       .nav-links.open { display: flex; flex-direction: column; }
-
       .nav-links a { padding: 12px; }
       .nav-links .nav-contact { margin-top: 5px; text-align: center; }
 
@@ -624,7 +622,7 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
       .hero-slide { animation: none; }
-      .hero-slide.s1 { opacity: 1; }
+      .hero-slide.s1 { opacity: 1; transform: none; }
       .js .reveal { opacity: 1; transform: none; }
     }
   </style>
@@ -639,7 +637,8 @@
         </span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <button class="menu-toggle" type="button" aria-expanded="false"
+        aria-controls="primary-nav" aria-label="Toggle navigation">
         Menu
       </button>
 
@@ -851,19 +850,31 @@
       menuButton.setAttribute("aria-expanded", String(isOpen));
     });
 
-    const map = L.map("map", { scrollWheelZoom: false }).setView([-1.285, 36.8172], 13);
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    // Initialize the map only if Leaflet loaded successfully.
+    if (window.L) {
+      const map = L.map("map", { scrollWheelZoom: false })
+        .setView([-1.285, 36.8172], 13);
 
-    L.marker([-1.285, 36.8172])
-      .addTo(map)
-      .bindPopup("<strong>Kibera, Nairobi</strong><br>Community mapping and information.");
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
+
+      L.marker([-1.285, 36.8172])
+        .addTo(map)
+        .bindPopup("<strong>Kibera, Nairobi</strong><br>Community mapping and information.");
+    }
 
     // Scroll reveal
     const revealItems = document.querySelectorAll(".reveal");
+
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -873,6 +884,7 @@
           }
         });
       }, { threshold: 0.15 });
+
       revealItems.forEach((el) => observer.observe(el));
     } else {
       revealItems.forEach((el) => el.classList.add("in"));
