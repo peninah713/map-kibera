@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <title>Map Kibera | Work</title>
+  <meta name="description" content="Learn how Map Kibera works: community-centered, technically sophisticated, open and connected.">
+
+  <link rel="icon" href="/logo.jpeg">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/blog.rss">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <style>
+    :root {
+      --ink: #111111;
+      --black: #0a0a0a;
+      --muted: #5f5b4d;
+      --yellow: #ffd400;
+      --gold: #8a6d00;
+      --cream: #faf8ee;
+      --white: #fff;
+      --line: #ece8d6;
+      --shadow: 0 20px 55px rgba(0, 0, 0, .14);
+      --radius: 22px;
+      --max-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .sr-only { position: absolute; left: -9999px; }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    /* Header */
+    .site-header {
+      position: absolute;
+      z-index: 10;
+      inset: 0 0 auto;
+      color: white;
+    }
+
+    .nav-wrap {
+      min-height: 88px;
+      padding: 9px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      border-bottom: 1px solid rgba(255,255,255,.25);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      color: white;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 150px;
+      height: 70px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+
+    .brand-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.92);
+      font-size: .92rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--yellow); }
+
+    .nav-links .nav-contact {
+      padding: 10px 17px;
+      border: 1px solid var(--yellow);
+      border-radius: 999px;
+      color: var(--yellow);
+    }
+
+    .nav-links .nav-contact:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: white;
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* Page hero with photo slideshow */
+    .page-hero {
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      color: white;
+      background: var(--black);
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: hero-slide 24s linear infinite;
+    }
+
+    .hero-slide.s1 { background-image: url("/1.jpg"); }
+    .hero-slide.s2 { background-image: url("/2.jpg"); animation-delay: 6s; }
+    .hero-slide.s3 { background-image: url("/3.jpg"); animation-delay: 12s; }
+    .hero-slide.s4 { background-image: url("/4.jpg"); animation-delay: 18s; }
+
+    @keyframes hero-slide {
+      0%   { opacity: 0; transform: scale(1); }
+      6%   { opacity: 1; }
+      25%  { opacity: 1; }
+      31%  { opacity: 0; transform: scale(1.12); }
+      100% { opacity: 0; transform: scale(1.12); }
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.68) 55%, rgba(0,0,0,.4) 100%);
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 6px;
+      background: var(--yellow);
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding: 150px 0 80px;
+    }
+
+    .page-hero .eyebrow { color: var(--yellow); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -.06em;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin: 22px 0 0;
+      color: rgba(255,255,255,.88);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    /* Sub navigation */
+    .subnav {
+      position: sticky;
+      top: 0;
+      z-index: 9;
+      background: var(--black);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .subnav ul {
+      display: flex;
+      gap: 8px;
+      margin: 0;
+      padding: 12px 0;
+      list-style: none;
+      overflow-x: auto;
+    }
+
+    .subnav a {
+      display: block;
+      padding: 9px 18px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px;
+      color: rgba(255,255,255,.9);
+      font-size: .88rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .subnav a:hover {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--black);
+    }
+
+    /* Intro split */
+    .intro {
+      padding: 88px 0;
+      background: var(--cream);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .intro-image {
+      position: relative;
+      margin: 0;
+    }
+
+    .intro-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 6px solid var(--black);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .intro-image::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 18px -18px -18px 18px;
+      border-radius: var(--radius);
+      background: var(--yellow);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -.05em;
+    }
+
+    .intro-lead {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pillars li {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--yellow);
+      font-size: .86rem;
+      font-weight: 700;
+    }
+
+    /* Explore cards */
+    .explore { padding: 88px 0; }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 4px 18px rgba(0,0,0,.04);
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--yellow);
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--black);
+      color: var(--yellow);
+      font-size: 1.35rem;
+    }
+
+    .card h3 {
+      margin: 22px 0 8px;
+      font-size: 1.2rem;
+      letter-spacing: -.025em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .card-link {
+      margin-top: auto;
+      padding-top: 20px;
+      font-weight: 800;
+    }
+
+    .card:hover .card-link {
+      text-decoration: underline;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    /* Call to action */
+    .cta {
+      padding: 60px 0;
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .cta h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); }
+
+    .cta p {
+      margin: 8px 0 0;
+      font-weight: 500;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: .92rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #ffe34d;
+    }
+
+    .button-dark {
+      background: var(--black);
+      color: var(--yellow);
+    }
+
+    .button-dark:hover { background: #222; }
+
+    /* Newsletter */
+    .newsletter {
+      padding: 55px 0;
+      background: #151515;
+      color: white;
+    }
+
+    .newsletter-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .newsletter h2 {
+      max-width: 520px;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+    }
+
+    .newsletter p {
+      margin: 10px 0 0;
+      color: rgba(255,255,255,.72);
+    }
+
+    .newsletter .eyebrow { color: var(--yellow); }
+
+    .newsletter-form {
+      display: flex;
+      width: min(100%, 440px);
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: white;
+    }
+
+    .newsletter-form input {
+      width: 100%;
+      min-width: 0;
+      padding: 0 14px;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+      font: inherit;
+    }
+
+    .newsletter-form button {
+      flex: 0 0 auto;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 55px 0 25px;
+      color: rgba(255,255,255,.78);
+      background: var(--black);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(4, 1fr);
+      gap: 34px;
+      padding-bottom: 40px;
+    }
+
+    .footer-about p {
+      max-width: 260px;
+      margin-top: 16px;
+      color: rgba(255,255,255,.62);
+      font-size: .9rem;
+    }
+
+    .social-link {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 8px 16px;
+      border: 1px solid var(--yellow);
+      border-radius: 999px;
+      color: var(--yellow);
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .footer-column h3 {
+      margin: 0 0 14px;
+      color: var(--yellow);
+      font-size: .91rem;
+    }
+
+    .footer-column h3 a { text-decoration: none; }
+
+    .footer-column > a {
+      display: block;
+      width: fit-content;
+      margin: 8px 0;
+      color: rgba(255,255,255,.68);
+      font-size: .86rem;
+      text-decoration: none;
+    }
+
+    .footer-column > a:hover { color: var(--yellow); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.52);
+      font-size: .8rem;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 4px;
+    }
+
+    /* Scroll reveal */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .js .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .js .cards .reveal:nth-child(2) { transition-delay: .1s; }
+    .js .cards .reveal:nth-child(3) { transition-delay: .2s; }
+    .js .cards .reveal:nth-child(4) { transition-delay: .3s; }
+
+    @media (max-width: 1000px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 850px) {
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        position: absolute;
+        top: 82px;
+        right: 20px;
+        left: 20px;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 16px;
+        background: var(--black);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px; }
+      .nav-links .nav-contact { margin-top: 5px; text-align: center; }
+
+      .intro-grid { grid-template-columns: 1fr; gap: 44px; }
+      .intro-image::after { inset: 14px -10px -14px 10px; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .newsletter-inner,
+      .cta-inner { align-items: flex-start; flex-direction: column; }
+      .newsletter-form { width: 100%; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, var(--max-width)); }
+      .brand-logo { width: 120px; height: 56px; }
+      .page-hero { min-height: 470px; }
+      .hero-content { padding: 130px 0 70px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 230px; }
+      .intro, .explore { padding: 64px 0; }
+      .newsletter-form { align-items: stretch; flex-direction: column; border-radius: 18px; }
+      .newsletter-form input { min-height: 44px; }
+      .newsletter-form .button { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+      .footer-about { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .hero-slide { animation: none; }
+      .hero-slide.s1 { opacity: 1; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Map Kibera home">
+        <span class="brand-logo">
+          <img src="/logo.jpeg" alt="Map Kibera" width="150" height="70">
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+        <a href="/work" class="active" aria-current="page">Our Work</a>
+        <a href="/theme">Themes</a>
+        <a href="/about">About the Trust</a>
+        <a href="https://mapkibera.org/blog">Blog</a>
+        <a class="nav-contact" href="/about/contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide s1"></div>
+        <div class="hero-slide s2"></div>
+        <div class="hero-slide s3"></div>
+        <div class="hero-slide s4"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">Our work</p>
+          <h1 id="page-title">Learn how we work and work with us.</h1>
+          <p class="hero-copy">
+            Map Kibera does things differently. Centered in the community,
+            technically sophisticated, open and connected.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="subnav" aria-label="Our work sections">
+      <div class="container">
+        <ul>
+          <li><a href="/work/methods/">Methods</a></li>
+          <li><a href="/work/locations/">Locations</a></li>
+          <li><a href="/work/tools/">Tools</a></li>
+          <li><a href="/work/with-us/">Work With Us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="intro">
+      <div class="container intro-grid">
+        <figure class="intro-image reveal">
+          <img src="/img/2010-yetam-ken-108.jpg" alt="Map Kibera community members at work" width="800" height="533">
+        </figure>
+
+        <div class="reveal">
+          <p class="eyebrow">How we work</p>
+          <h2>Learn how we work and work with us</h2>
+          <p class="intro-lead">
+            Map Kibera does things differently. Centered in the community,
+            technically sophisticated, open and connected.
+          </p>
+          <ul class="pillars" aria-label="Our approach">
+            <li>Community-centered</li>
+            <li>Technically sophisticated</li>
+            <li>Open</li>
+            <li>Connected</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="explore">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Explore</p>
+          <h2>Find out more about our work.</h2>
+        </div>
+
+        <div class="cards">
+          <a class="card reveal" href="/work/methods/">
+            <div class="card-icon" aria-hidden="true">↗</div>
+            <h3>Methods</h3>
+            <p>The approaches we use to work with communities.</p>
+            <span class="card-link">Explore methods →</span>
+          </a>
+
+          <a class="card reveal" href="/work/locations/">
+            <div class="card-icon" aria-hidden="true">⌖</div>
+            <h3>Locations</h3>
+            <p>The communities where we work across Nairobi.</p>
+            <span class="card-link">Explore locations →</span>
+          </a>
+
+          <a class="card reveal" href="/work/tools/">
+            <div class="card-icon" aria-hidden="true">◉</div>
+            <h3>Tools</h3>
+            <p>The mapping and media tools we use and share.</p>
+            <span class="card-link">Explore tools →</span>
+          </a>
+
+          <a class="card reveal" href="/work/with-us/">
+            <div class="card-icon" aria-hidden="true">+</div>
+            <h3>Work With Us</h3>
+            <p>Ways to partner, collaborate and get involved.</p>
+            <span class="card-link">Work with us →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <div>
+          <h2>Want to work with Map Kibera?</h2>
+          <p>Get in touch and tell us what you have in mind.</p>
+        </div>
+        <a class="button button-dark" href="/about/contact">Contact us <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter-inner">
+        <div>
+          <p class="eyebrow">Stay connected</p>
+          <h2>Subscribe to our mailing list.</h2>
+          <p>News and stories from our community work.</p>
+        </div>
+        <form class="newsletter-form" action="https://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d" method="post" target="_blank">
+          <label class="sr-only" for="mce-EMAIL">Email address</label>
+          <input type="email" name="EMAIL" id="mce-EMAIL" placeholder="Your email address" required>
+          <button class="button" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="/" aria-label="Map Kibera home">
+            <span class="brand-logo">
+              <img src="/logo.jpeg" alt="Map Kibera" width="150" height="70">
+            </span>
+          </a>
+          <p>Community-led mapping, media, and advocacy in Nairobi, Kenya.</p>
+          <a class="social-link" href="https://twitter.com/mapkibera" target="_blank" rel="noopener noreferrer">Follow us</a>
+        </div>
+
+        <div class="footer-column">
+          <h3><a href="/work">Our Work</a></h3>
+          <a href="/work/">Work</a>
+          <a href="/work/methods/">Methods</a>
+          <a href="/work/locations/">Locations</a>
+          <a href="/work/tools/">Tools</a>
+          <a href="/work/with-us/">Work With Us</a>
+        </div>
+
+        <div class="footer-column">
+          <h3><a href="/theme">Themes / Data</a></h3>
+          <a href="/theme/">About</a>
+          <a href="/theme/security/">Security</a>
+          <a href="/theme/watsan/">Water Sanitation</a>
+          <a href="/theme/health/">Health</a>
+          <a href="/theme/education/">Education</a>
+          <a href="/theme/imagery/">Imagery</a>
+          <a href="/theme/download/">Download</a>
+        </div>
+
+        <div class="footer-column">
+          <h3><a href="/about">Map Kibera Trust</a></h3>
+          <a href="/about/">About</a>
+          <a href="/about/members/">Members</a>
+          <a href="/about/staff-board/">Board</a>
+          <a href="/about/partners/">Partners</a>
+          <a href="/about/volunteers/">Volunteers</a>
+          <a href="/about/media/">Media</a>
+          <a href="/about/research/">Research</a>
+          <a href="/about/contact/">Contact Us</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Read our blog</h3>
+          <a href="https://mapkibera.org/blog/">Map Kibera Blog →</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Map Kibera Trust</span>
+        <span>Making the invisible visible.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const nav = document.querySelector("#primary-nav");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Scroll reveal
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealItems.forEach((el) => observer.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add("in"));
+    }
+  </script>
+</body>
+</html>
