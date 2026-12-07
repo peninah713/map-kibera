@@ -20,7 +20,7 @@
       --ink: #111;
       --black: #0a0a0a;
       --muted: #615d50;
-      --yellow: #f28c28; /* Orange accent */
+      --yellow: #f28c28;
       --gold: #a85312;
       --cream: #faf8ee;
       --white: #fff;
@@ -89,7 +89,7 @@
       text-transform: uppercase;
     }
 
-    /* Header and main dropdown */
+    /* Header and dropdown menu */
     .site-header {
       position: absolute;
       z-index: 20;
@@ -283,14 +283,6 @@
       );
     }
 
-    .page-hero::after {
-      position: absolute;
-      inset: auto 0 0;
-      height: 6px;
-      content: "";
-      background: var(--yellow);
-    }
-
     .hero-content {
       max-width: 760px;
       padding: 155px 0 85px;
@@ -361,43 +353,6 @@
 
     .button-dark:hover { background: #222; }
 
-    /* Sticky section dropdowns */
-    .subnav {
-      position: sticky;
-      top: 0;
-      z-index: 15;
-      border-bottom: 1px solid rgba(255,255,255,.12);
-      background: var(--black);
-    }
-
-    .subnav ul.subnav-list {
-      display: flex;
-      gap: 8px;
-      margin: 0;
-      padding: 11px 0;
-      list-style: none;
-    }
-
-    .subnav .dropdown-toggle {
-      padding: 9px 16px;
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 999px;
-      color: rgba(255,255,255,.92);
-      font-size: .88rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .subnav .dropdown-toggle:hover,
-    .subnav .dropdown-toggle[aria-expanded="true"] {
-      border-color: var(--yellow);
-      color: var(--yellow);
-    }
-
-    .subnav .dropdown-menu {
-      top: calc(100% + 10px);
-    }
-
     /* Intro */
     .intro {
       padding: 88px 0;
@@ -411,19 +366,9 @@
       gap: 60px;
     }
 
-    .intro-image {
-      position: relative;
-      margin: 0;
-    }
-
-    /* Clean image style: no yellow shape or border */
-    .intro-image::after {
-      display: none;
-    }
+    .intro-image { margin: 0; }
 
     .intro-image img {
-      position: relative;
-      z-index: 1;
       display: block;
       width: 100%;
       aspect-ratio: 3 / 2;
@@ -464,7 +409,7 @@
       font-weight: 700;
     }
 
-    /* Image feature cards */
+    /* Explore cards */
     .explore { padding: 88px 0; }
 
     .section-heading {
@@ -779,16 +724,14 @@
         text-align: center;
       }
 
-      .nav-links .dropdown-menu,
-      .subnav .dropdown-menu {
+      .nav-links .dropdown-menu {
         position: static;
         min-width: 0;
         margin: 0 8px 8px;
         box-shadow: none;
       }
 
-      .nav-links .dropdown-menu a,
-      .subnav .dropdown-menu a { white-space: normal; }
+      .nav-links .dropdown-menu a { white-space: normal; }
 
       .intro-grid {
         grid-template-columns: 1fr;
@@ -802,7 +745,11 @@
       }
 
       .newsletter-form { width: 100%; }
-      .section-heading { align-items: flex-start; flex-direction: column; }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
     }
 
     @media (max-width: 560px) {
@@ -813,9 +760,6 @@
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 0; }
       .intro, .explore { padding: 64px 0; }
-      .subnav { overflow: visible; }
-      .subnav ul.subnav-list { overflow-x: auto; }
-      .subnav .dropdown-toggle { padding: 9px 12px; }
 
       .newsletter-form {
         align-items: stretch;
@@ -908,23 +852,14 @@
             visible, strengthen local voices, and support community-led change.
           </p>
           <div class="hero-buttons">
-            <a class="button" href="#explore">Explore our work <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#explore">
+              Explore our work <span aria-hidden="true">↓</span>
+            </a>
             <a class="button button-outline" href="#work-with-us">Work with us</a>
           </div>
         </div>
       </div>
     </section>
-
-    <nav class="subnav" aria-label="Explore our work sections">
-      <div class="container">
-        <ul class="subnav-list">
-          <li class="dropdown">
-            <button class="dropdown-toggle" type="button" aria-expanded="false">
-              Methods <span class="dropdown-arrow" aria-hidden="true">▼</span>
-            </button>
-            
-      </div>
-    </nav>
 
     <section class="intro" aria-labelledby="intro-title">
       <div class="container intro-grid">
@@ -970,7 +905,7 @@
         </div>
 
         <div class="cards">
-          <a class="card reveal" id="methods" href="methods.html">
+          <a class="card reveal" href="methods.html">
             <div class="card-image">
               <img src="5.jpg" alt="People sharing ideas in a community meeting" width="600" height="450" loading="lazy">
               <span class="card-number" aria-hidden="true">01</span>
@@ -982,7 +917,7 @@
             </div>
           </a>
 
-          <a class="card reveal" id="locations" href="locations.html">
+          <a class="card reveal" href="locations.html">
             <div class="card-image">
               <img src="6.jpg" alt="A view of a neighborhood where community mapping takes place" width="600" height="450" loading="lazy">
               <span class="card-number" aria-hidden="true">02</span>
@@ -994,7 +929,7 @@
             </div>
           </a>
 
-          <a class="card reveal" id="tools" href="tools.html">
+          <a class="card reveal" href="tools.html">
             <div class="card-image">
               <img src="7.jpg" alt="Community members using digital tools to share information" width="600" height="450" loading="lazy">
               <span class="card-number" aria-hidden="true">03</span>
