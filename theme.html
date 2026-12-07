@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Theme | My Website</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --black: #151515;
+      --background: #f7f6f2;
+      --surface: #ffffff;
+      --text: #242424;
+      --muted: #66645f;
+      --accent: #d9ff6a;
+      --border: #e6e3dc;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-theme {
+      color-scheme: dark;
+      --black: #101010;
+      --background: #1b1b1a;
+      --surface: #252523;
+      --text: #f4f2ec;
+      --muted: #b7b4aa;
+      --accent: #d9ff6a;
+      --border: #3a3935;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--black);
+      color: white;
+    }
+
+    .navbar {
+      width: min(1100px, 92%);
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      color: white;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--accent);
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      display: none;
+      min-width: 150px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--black);
+      box-shadow: var(--shadow);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px;
+    }
+
+    .nav-dropdown:hover .dropdown-menu,
+    .nav-dropdown:focus-within .dropdown-menu {
+      display: block;
+    }
+
+    .nav-contact {
+      padding: 10px 15px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--black) !important;
+    }
+
+    main {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 72px 0 90px;
+    }
+
+    .intro {
+      padding: 12px 0 48px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      letter-spacing: -0.05em;
+    }
+
+    .intro p,
+    .section-description {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .theme-toggle {
+      margin-top: 22px;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--text);
+    }
+
+    section {
+      margin-top: 54px;
+      scroll-margin-top: 100px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-description {
+      margin: 0 0 24px;
+      font-size: 1rem;
+    }
+
+    .color-grid,
+    .type-grid,
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .color-card,
+    .type-card,
+    .component-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .swatch {
+      min-height: 120px;
+    }
+
+    .color-info {
+      padding: 14px;
+    }
+
+    .color-info strong,
+    .color-info code {
+      display: block;
+    }
+
+    .color-info code {
+      margin-top: 5px;
+      color: var(--muted);
+    }
+
+    .type-card,
+    .component-card {
+      padding: 22px;
+    }
+
+    .type-label {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .sample-heading {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      letter-spacing: -0.04em;
+    }
+
+    .sample-body {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 10px 0 22px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 17px;
+      border: 1px solid var(--black);
+      border-radius: 7px;
+      background: var(--black);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover,
+    .button:focus {
+      opacity: 0.82;
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .text-link {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .preview-card {
+      padding: 24px;
+      border-radius: 12px;
+      background: var(--background);
+    }
+
+    .preview-card .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 9px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: var(--black);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .preview-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .preview-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .preview-card a {
+      display: inline-block;
+      margin-top: 16px;
+    }
+
+    footer {
+      padding: 24px 4%;
+      background: var(--black);
+      color: white;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 800px) {
+      .color-grid,
+      .type-grid,
+      .component-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 0;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .dropdown-menu {
+        position: static;
+        margin: 6px 0 0;
+        box-shadow: none;
+      }
+
+      .nav-dropdown:hover .dropdown-menu,
+      .nav-dropdown:focus-within .dropdown-menu {
+        display: block;
+      }
+
+      main {
+        padding-top: 48px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .color-grid,
+      .type-grid,
+      .component-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="index.html">My Website</a>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+
+        <div class="nav-dropdown">
+          <a href="work.html">Work ▾</a>
+          <div class="dropdown-menu">
+            <a href="theme.html" aria-current="page">Theme</a>
+          </div>
+        </div>
+
+        <a href="blog.html">Blog</a>
+        <a class="nav-contact" href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p class="eyebrow">Style guide</p>
+      <h1>Theme &amp; design system</h1>
+      <p>
+        A quick guide to the colors, typography, buttons, and cards used across
+        this website. These reusable styles help keep every page consistent.
+      </p>
+      <button class="theme-toggle" id="themeToggle" type="button"
+              aria-pressed="false">
+        Switch to dark mode
+      </button>
+    </div>
+
+    <section aria-labelledby="colors-title">
+      <h2 id="colors-title">Color palette</h2>
+      <p class="section-description">
+        A warm neutral foundation paired with a bright accent for highlights
+        and calls to action.
+      </p>
+
+      <div class="color-grid">
+        <article class="color-card">
+          <div class="swatch" style="background:#151515"></div>
+          <div class="color-info">
+            <strong>Black</strong>
+            <code>#151515</code>
+          </div>
+        </article>
+
+        <article class="color-card">
+          <div class="swatch" style="background:#f7f6f2"></div>
+          <div class="color-info">
+            <strong>Warm background</strong>
+            <code>#F7F6F2</code>
+          </div>
+        </article>
+
+        <article class="color-card">
+          <div class="swatch" style="background:#d9ff6a"></div>
+          <div class="color-info">
+            <strong>Lime accent</strong>
+            <code>#D9FF6A</code>
+          </div>
+        </article>
+
+        <article class="color-card">
+          <div class="swatch" style="background:#66645f"></div>
+          <div class="color-info">
+            <strong>Muted text</strong>
+            <code>#66645F</code>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="type-title">
+      <h2 id="type-title">Typography</h2>
+      <p class="section-description">
+        Arial provides clear, familiar text across devices. Large headings use
+        tight spacing to create a more distinctive feel.
+      </p>
+
+      <div class="type-grid">
+        <article class="type-card">
+          <p class="type-label">Heading</p>
+          <h3 class="sample-heading">Make it simple.</h3>
+          <p class="sample-body">Bold, clear, and easy to scan.</p>
+        </article>
+
+        <article class="type-card">
+          <p class="type-label">Body text</p>
+          <p class="sample-body">
+            Good body text is comfortable to read, with enough line spacing to
+            make longer descriptions feel calm and clear.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="buttons-title">
+      <h2 id="buttons-title">Buttons and links</h2>
+      <p class="section-description">
+        Use the filled button for the primary action, the outlined button for
+        secondary actions, and an underlined link within text.
+      </p>
+
+      <div class="button-row">
+        <a class="button" href="contact.html">Primary button</a>
+        <a class="button button-secondary" href="work.html">Secondary button</a>
+        <a class="text-link" href="blog.html">Text link</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="cards-title">
+      <h2 id="cards-title">Example card</h2>
+      <p class="section-description">
+        Cards can group related information and provide a clear path to more
+        details.
+      </p>
+
+      <div class="component-grid">
+        <article class="component-card">
+          <div class="preview-card">
+            <span class="tag">Featured</span>
+            <h3>A thoughtfully simple design</h3>
+            <p>
+              This example combines a soft surface, readable text, and a
+              high-contrast accent.
+            </p>
+            <a class="text-link" href="work.html">Explore the work</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My Website</p>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("website-theme");
+
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-theme");
+      toggle.textContent = "Switch to light mode";
+      toggle.setAttribute("aria-pressed", "true");
+    }
+
+    toggle.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-theme");
+
+      toggle.textContent = isDark
+        ? "Switch to light mode"
+        : "Switch to dark mode";
+
+      toggle.setAttribute("aria-pressed", String(isDark));
+      localStorage.setItem("website-theme", isDark ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>
