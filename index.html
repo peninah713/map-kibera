@@ -13,15 +13,18 @@
   <link rel="preconnect" href="https://tile.openstreetmap.org">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
 
   <style>
     :root {
       --ink: #111111;
       --black: #0a0a0a;
       --muted: #5f5b4d;
-      --yellow: #ffd400;
-      --gold: #8a6d00;
+      --orange: #f28c28;
+      --orange-hover: #ffa94f;
+      --gold: #a85312;
       --cream: #faf8ee;
       --white: #fff;
       --line: #ece8d6;
@@ -32,7 +35,10 @@
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
 
     body {
       margin: 0;
@@ -42,11 +48,19 @@
       line-height: 1.6;
     }
 
+    img { display: block; max-width: 100%; }
     a { color: inherit; }
 
     .sr-only {
       position: absolute;
-      left: -9999px;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .container {
@@ -83,6 +97,7 @@
 
     .brand {
       display: inline-flex;
+      flex: 0 0 auto;
       align-items: center;
       color: white;
       text-decoration: none;
@@ -94,7 +109,7 @@
       height: 70px;
       overflow: hidden;
       border-radius: 14px;
-      background: #fff;
+      background: var(--white);
       box-shadow: 0 6px 18px rgba(0,0,0,.25);
     }
 
@@ -102,7 +117,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .nav-links {
@@ -116,20 +131,23 @@
       font-size: .92rem;
       font-weight: 650;
       text-decoration: none;
+      transition: color .2s ease, background .2s ease;
     }
 
     .nav-links a:hover,
-    .nav-links a.active { color: var(--yellow); }
+    .nav-links a.active {
+      color: var(--orange);
+    }
 
     .nav-links .nav-contact {
       padding: 10px 17px;
-      border: 1px solid var(--yellow);
+      border: 1px solid var(--orange);
       border-radius: 999px;
-      color: var(--yellow);
+      color: var(--orange);
     }
 
     .nav-links .nav-contact:hover {
-      background: var(--yellow);
+      background: var(--orange);
       color: var(--black);
     }
 
@@ -139,12 +157,12 @@
       border-radius: 10px;
       padding: 9px 12px;
       color: white;
-      background: transparent;
+      background: rgba(0,0,0,.25);
       font: inherit;
       cursor: pointer;
     }
 
-    /* Hero with animated photo background */
+    /* Hero */
     .hero {
       min-height: 760px;
       display: flex;
@@ -189,16 +207,15 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.66) 52%, rgba(0,0,0,.34) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.88) 0%,
+        rgba(0,0,0,.66) 52%,
+        rgba(0,0,0,.34) 100%
+      );
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 6px;
-      background: var(--yellow);
-    }
+    /* Hero accent bar removed */
 
     .hero-content {
       position: relative;
@@ -207,7 +224,7 @@
       padding: 155px 0 115px;
     }
 
-    .hero .eyebrow { color: var(--yellow); }
+    .hero .eyebrow { color: var(--orange); }
 
     h1 {
       max-width: 760px;
@@ -239,17 +256,18 @@
       padding: 12px 22px;
       border: 1px solid transparent;
       border-radius: 999px;
-      background: var(--yellow);
+      background: var(--orange);
       color: var(--black);
       font-size: .92rem;
       font-weight: 800;
       text-decoration: none;
       transition: transform .2s, background .2s;
+      cursor: pointer;
     }
 
     .button:hover {
       transform: translateY(-2px);
-      background: #ffe34d;
+      background: var(--orange-hover);
     }
 
     .button-outline {
@@ -258,7 +276,10 @@
       background: transparent;
     }
 
-    .button-outline:hover { background: rgba(255,255,255,.14); }
+    .button-outline:hover {
+      color: var(--black);
+      background: white;
+    }
 
     /* Intro */
     .intro {
@@ -290,7 +311,7 @@
       color: var(--ink);
       font-weight: 750;
       text-decoration: underline;
-      text-decoration-color: var(--yellow);
+      text-decoration-color: var(--orange);
       text-decoration-thickness: 3px;
       text-underline-offset: 4px;
     }
@@ -329,7 +350,7 @@
 
     .card:hover {
       transform: translateY(-5px);
-      border-color: var(--yellow);
+      border-color: var(--orange);
       box-shadow: var(--shadow);
     }
 
@@ -340,7 +361,7 @@
       place-items: center;
       border-radius: 15px;
       background: var(--black);
-      color: var(--yellow);
+      color: var(--orange);
       font-size: 1.35rem;
     }
 
@@ -366,7 +387,7 @@
 
     .text-link:hover {
       text-decoration: underline;
-      text-decoration-color: var(--yellow);
+      text-decoration-color: var(--orange);
       text-decoration-thickness: 3px;
       text-underline-offset: 4px;
     }
@@ -399,7 +420,7 @@
       padding: 7px 14px;
       border-radius: 999px;
       background: var(--black);
-      color: var(--yellow);
+      color: var(--orange);
       font-size: .86rem;
       font-weight: 700;
     }
@@ -454,7 +475,6 @@
       padding: 55px 0;
       background: #151515;
       color: white;
-      border-top: 4px solid var(--yellow);
     }
 
     .newsletter-inner {
@@ -474,7 +494,7 @@
       color: rgba(255,255,255,.72);
     }
 
-    .newsletter .eyebrow { color: var(--yellow); }
+    .newsletter .eyebrow { color: var(--orange); }
 
     .newsletter-form {
       display: flex;
@@ -496,10 +516,15 @@
       font: inherit;
     }
 
+    .newsletter-form input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+      border-radius: 8px;
+    }
+
     .newsletter-form button {
       flex: 0 0 auto;
       border: 0;
-      cursor: pointer;
     }
 
     /* Footer */
@@ -525,7 +550,7 @@
 
     .footer-column h3 {
       margin: 0 0 14px;
-      color: var(--yellow);
+      color: var(--orange);
       font-size: .91rem;
     }
 
@@ -538,7 +563,7 @@
       text-decoration: none;
     }
 
-    .footer-column a:hover { color: var(--yellow); }
+    .footer-column a:hover { color: var(--orange); }
 
     .footer-bottom {
       display: flex;
@@ -551,7 +576,7 @@
     }
 
     :focus-visible {
-      outline: 3px solid var(--yellow);
+      outline: 3px solid var(--orange);
       outline-offset: 4px;
     }
 
@@ -576,8 +601,8 @@
       .nav-links {
         position: absolute;
         top: 82px;
-        right: 20px;
-        left: 20px;
+        right: 0;
+        left: 0;
         display: none;
         align-items: stretch;
         gap: 0;
@@ -588,15 +613,32 @@
         box-shadow: var(--shadow);
       }
 
-      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+      }
 
       .nav-links a { padding: 12px; }
-      .nav-links .nav-contact { margin-top: 5px; text-align: center; }
 
-      .intro-grid, .map-layout { grid-template-columns: 1fr; gap: 22px; }
+      .nav-links .nav-contact {
+        margin-top: 5px;
+        text-align: center;
+      }
+
+      .intro-grid,
+      .map-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
       .cards { grid-template-columns: 1fr 1fr; }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
-      .newsletter-inner { align-items: flex-start; flex-direction: column; }
+
+      .newsletter-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .newsletter-form { width: 100%; }
     }
 
@@ -607,9 +649,20 @@
       .hero-content { padding: 130px 0 90px; }
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 245px; }
-      .media-header { align-items: flex-start; flex-direction: column; }
+
+      .media-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       #map { height: 320px; }
-      .newsletter-form { align-items: stretch; flex-direction: column; border-radius: 18px; }
+
+      .newsletter-form {
+        align-items: stretch;
+        flex-direction: column;
+        border-radius: 18px;
+      }
+
       .newsletter-form input { min-height: 44px; }
       .newsletter-form .button { width: 100%; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
@@ -619,7 +672,15 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+
       .hero-slide { animation: none; }
       .hero-slide.s1 { opacity: 1; }
       .js .reveal { opacity: 1; transform: none; }
@@ -636,12 +697,18 @@
         </span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
         Menu
       </button>
 
       <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
-         <a href="index.html">Home</a>
+        <a href="index.html" aria-current="page">Home</a>
         <a href="work.html">Our Work</a>
         <a href="theme.html">Themes</a>
         <a href="about.html">About</a>
@@ -669,19 +736,22 @@
             and make information a tool for change.
           </p>
           <div class="button-row">
-            <a class="button" href="work.html">Explore our work <span aria-hidden="true">→</span></a>
+            <a class="button" href="work.html">
+              Explore our work <span aria-hidden="true">→</span>
+            </a>
             <a class="button button-outline" href="about.html">About Map Kibera</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="intro">
+    <section class="intro" aria-labelledby="intro-title">
       <div class="container intro-grid">
         <div class="reveal">
           <p class="eyebrow">Our story</p>
-          <h2>Local knowledge can change how a place is seen.</h2>
+          <h2 id="intro-title">Local knowledge can change how a place is seen.</h2>
         </div>
+
         <p class="intro-copy reveal">
           Kibera was a blank spot on the map until November 2009, when young
           Kiberans created the first free and open digital map of their community.
@@ -693,33 +763,45 @@
       </div>
     </section>
 
-    <section class="work-section" id="our-work">
+    <section class="work-section" id="our-work" aria-labelledby="work-title">
       <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow">What we do</p>
-          <h2>Community knowledge, turned into action.</h2>
-          <p>We support people to document their communities, share their stories, and advocate for change.</p>
+          <h2 id="work-title">Community knowledge, turned into action.</h2>
+          <p>
+            We support people to document their communities, share their stories,
+            and advocate for change.
+          </p>
         </div>
 
         <div class="cards">
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">⌖</div>
             <h3>Citizen mapping</h3>
-            <p>Residents map the places and services that matter, building a shared picture of their neighborhoods.</p>
+            <p>
+              Residents map the places and services that matter, building a
+              shared picture of their neighborhoods.
+            </p>
             <a class="text-link" href="tools.html#mapping">Explore mapping →</a>
           </article>
 
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">◉</div>
             <h3>Citizen media</h3>
-            <p>Community journalists tell local stories and bring perspectives that are too often overlooked.</p>
+            <p>
+              Community journalists tell local stories and bring perspectives
+              that are too often overlooked.
+            </p>
             <a class="text-link" href="tools.html#voice">Explore citizen media →</a>
           </article>
 
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">↗</div>
             <h3>Citizen advocacy</h3>
-            <p>We connect community-generated information with conversations and decisions that shape people’s lives.</p>
+            <p>
+              We connect community-generated information with conversations
+              and decisions that shape people’s lives.
+            </p>
             <a class="text-link" href="methods.html">Explore our methods →</a>
           </article>
         </div>
@@ -742,19 +824,29 @@
           </ul>
           <a class="text-link" href="theme.html">Explore community data →</a>
         </div>
-        <div id="map" class="reveal" role="application" aria-label="Map centered on Kibera, Nairobi"></div>
+
+        <div
+          id="map"
+          class="reveal"
+          role="region"
+          aria-label="Map centered on Kibera, Nairobi"
+        ></div>
       </div>
     </section>
 
-    <section class="media-section">
+    <section class="media-section" aria-labelledby="media-title">
       <div class="container">
         <div class="media-header reveal">
           <div>
             <p class="eyebrow">Hear from the community</p>
-            <h2>Stories, told locally.</h2>
+            <h2 id="media-title">Stories, told locally.</h2>
           </div>
-          <p>Community media helps residents share their experiences in their own words.</p>
+          <p>
+            Community media helps residents share their experiences in their
+            own words.
+          </p>
         </div>
+
         <div class="video-frame reveal">
           <iframe
             src="https://www.youtube-nocookie.com/embed/5u4y5aqLOec"
@@ -762,22 +854,35 @@
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
+            allowfullscreen
+          ></iframe>
         </div>
       </div>
     </section>
 
-    <section class="newsletter">
+    <section class="newsletter" aria-labelledby="newsletter-title">
       <div class="container newsletter-inner">
         <div>
           <p class="eyebrow">Stay connected</p>
-          <h2>Get updates from Map Kibera.</h2>
+          <h2 id="newsletter-title">Get updates from Map Kibera.</h2>
           <p>News and stories from our community work.</p>
         </div>
-        <form class="newsletter-form" action="https://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d" method="post" target="_blank">
+
+        <form
+          class="newsletter-form"
+          action="https://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d"
+          method="post"
+          target="_blank"
+        >
           <label class="sr-only" for="email">Email address</label>
-          <input id="email" type="email" name="EMAIL" placeholder="Your email address" required>
+          <input
+            id="email"
+            type="email"
+            name="EMAIL"
+            placeholder="Your email address"
+            autocomplete="email"
+            required
+          >
           <button class="button" type="submit">Subscribe</button>
         </form>
       </div>
@@ -790,7 +895,7 @@
         <div class="footer-about">
           <a class="brand" href="index.html" aria-label="Map Kibera home">
             <span class="brand-logo">
-              <img src="logo.jpeg" alt="Map Kibera" width="150" height="70">
+              <img src="logo.jpeg" alt="Map Kibera" width="150" height="70" loading="lazy">
             </span>
           </a>
           <p>Community-led mapping, media, and advocacy in Nairobi, Kenya.</p>
@@ -802,7 +907,7 @@
           <a href="methods.html">Methods</a>
           <a href="locations.html">Locations</a>
           <a href="tools.html">Tools</a>
-          <a href="with-us.html">Work with us</a>
+          <a href="work-with-us.html">Work with us</a>
         </div>
 
         <div class="footer-column">
@@ -827,7 +932,9 @@
         <div class="footer-column">
           <h3>Follow along</h3>
           <a href="blog.html">Read our blog</a>
-          <a href="https://twitter.com/mapkibera" target="_blank" rel="noopener noreferrer">Follow on X / Twitter</a>
+          <a href="https://twitter.com/mapkibera" target="_blank" rel="noopener noreferrer">
+            Follow on X / Twitter
+          </a>
           <a href="contact.html">Get in touch</a>
         </div>
       </div>
@@ -847,23 +954,42 @@
     menuButton.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
     });
 
-    const map = L.map("map", { scrollWheelZoom: false }).setView([-1.285, 36.8172], 13);
+    // Close the mobile menu after choosing a page.
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+      }
+    });
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    // Initialize the map only when Leaflet is available.
+    if (window.L && document.querySelector("#map")) {
+      const map = L.map("map", { scrollWheelZoom: false })
+        .setView([-1.3133, 36.7892], 14);
 
-    L.marker([-1.285, 36.8172])
-      .addTo(map)
-      .bindPopup("<strong>Kibera, Nairobi</strong><br>Community mapping and information.");
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
 
-    // Scroll reveal
+      L.marker([-1.3133, 36.7892])
+        .addTo(map)
+        .bindPopup("<strong>Kibera, Nairobi</strong><br>Community mapping and information.");
+    }
+
+    // Reveal content as it enters the viewport.
     const revealItems = document.querySelectorAll(".reveal");
+
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
+      const observer = new IntersectionObserver((entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in");
@@ -871,9 +997,10 @@
           }
         });
       }, { threshold: 0.15 });
-      revealItems.forEach((el) => observer.observe(el));
+
+      revealItems.forEach((element) => observer.observe(element));
     } else {
-      revealItems.forEach((el) => el.classList.add("in"));
+      revealItems.forEach((element) => element.classList.add("in"));
     }
   </script>
 </body>
