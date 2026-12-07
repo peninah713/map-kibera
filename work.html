@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
 
-  <title>Map Kibera | Work</title>
+  <title>Our Work | Map Kibera</title>
   <meta name="description" content="Learn how Map Kibera works: community-centered, technically sophisticated, open and connected.">
 
-  <link rel="icon" href="/logo.jpeg">
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="/blog.rss">
+  <link rel="icon" href="logo.jpeg">
+  <link rel="preload" as="image" href="1.jpg">
 
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
 
   <style>
     :root {
-      --ink: #111111;
+      --ink: #111;
       --black: #0a0a0a;
       --muted: #5f5b4d;
       --yellow: #ffd400;
@@ -30,7 +32,10 @@
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
 
     body {
       margin: 0;
@@ -40,9 +45,36 @@
       line-height: 1.6;
     }
 
+    img { max-width: 100%; }
+
     a { color: inherit; }
 
-    .sr-only { position: absolute; left: -9999px; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 10px;
+      left: 10px;
+      padding: 12px 18px;
+      transform: translateY(-150%);
+      border-radius: 8px;
+      color: var(--black);
+      background: var(--yellow);
+      font-weight: 800;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
 
     .container {
       width: min(var(--max-width), calc(100% - 40px));
@@ -89,7 +121,7 @@
       height: 70px;
       overflow: hidden;
       border-radius: 14px;
-      background: #fff;
+      background: white;
       box-shadow: 0 6px 18px rgba(0,0,0,.25);
     }
 
@@ -97,7 +129,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .nav-links {
@@ -139,7 +171,7 @@
       cursor: pointer;
     }
 
-    /* Page hero with photo slideshow */
+    /* Hero slideshow */
     .page-hero {
       min-height: 520px;
       display: flex;
@@ -163,20 +195,19 @@
       background-size: cover;
       background-position: center;
       opacity: 0;
-      animation: hero-slide 24s linear infinite;
+      animation: hero-fade 24s infinite;
+      will-change: opacity;
     }
 
-    .hero-slide.s1 { background-image: url("/1.jpg"); }
-    .hero-slide.s2 { background-image: url("/2.jpg"); animation-delay: 6s; }
-    .hero-slide.s3 { background-image: url("/3.jpg"); animation-delay: 12s; }
-    .hero-slide.s4 { background-image: url("/4.jpg"); animation-delay: 18s; }
+    .hero-slide.s1 { background-image: url("1.jpg"); }
+    .hero-slide.s2 { background-image: url("2.jpg"); animation-delay: 6s; }
+    .hero-slide.s3 { background-image: url("3.jpg"); animation-delay: 12s; }
+    .hero-slide.s4 { background-image: url("4.jpg"); animation-delay: 18s; }
 
-    @keyframes hero-slide {
-      0%   { opacity: 0; transform: scale(1); }
-      6%   { opacity: 1; }
-      25%  { opacity: 1; }
-      31%  { opacity: 0; transform: scale(1.12); }
-      100% { opacity: 0; transform: scale(1.12); }
+    @keyframes hero-fade {
+      0%, 3% { opacity: 0; }
+      8%, 25% { opacity: 1; }
+      30%, 100% { opacity: 0; }
     }
 
     .page-hero::before {
@@ -184,7 +215,12 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.68) 55%, rgba(0,0,0,.4) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.88) 0%,
+        rgba(0,0,0,.63) 58%,
+        rgba(0,0,0,.35) 100%
+      );
     }
 
     .page-hero::after {
@@ -212,11 +248,11 @@
     .hero-copy {
       max-width: 620px;
       margin: 22px 0 0;
-      color: rgba(255,255,255,.88);
+      color: rgba(255,255,255,.9);
       font-size: clamp(1.05rem, 2vw, 1.25rem);
     }
 
-    /* Sub navigation */
+    /* Section navigation */
     .subnav {
       position: sticky;
       top: 0;
@@ -253,7 +289,7 @@
       color: var(--black);
     }
 
-    /* Intro split */
+    /* Intro */
     .intro {
       padding: 88px 0;
       background: var(--cream);
@@ -274,7 +310,8 @@
     .intro-image img {
       display: block;
       width: 100%;
-      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
       border: 6px solid var(--black);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
@@ -426,6 +463,7 @@
       font-weight: 800;
       text-decoration: none;
       white-space: nowrap;
+      cursor: pointer;
       transition: transform .2s, background .2s;
     }
 
@@ -487,11 +525,13 @@
       font: inherit;
     }
 
-    .newsletter-form button {
-      flex: 0 0 auto;
-      border: 0;
-      cursor: pointer;
+    .newsletter-form input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+      border-radius: 8px;
     }
+
+    .newsletter-form button { flex: 0 0 auto; }
 
     /* Footer */
     .site-footer {
@@ -565,11 +605,11 @@
       outline-offset: 4px;
     }
 
-    /* Scroll reveal */
+    /* Reveal content only when JavaScript is active */
     .js .reveal {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity .7s ease, transform .7s ease;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
     }
 
     .js .reveal.in {
@@ -577,12 +617,9 @@
       transform: none;
     }
 
-    .js .cards .reveal:nth-child(2) { transition-delay: .1s; }
-    .js .cards .reveal:nth-child(3) { transition-delay: .2s; }
-    .js .cards .reveal:nth-child(4) { transition-delay: .3s; }
-
     @media (max-width: 1000px) {
-      .cards { grid-template-columns: 1fr 1fr; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 850px) {
@@ -603,15 +640,27 @@
         box-shadow: var(--shadow);
       }
 
-      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+      }
+
       .nav-links a { padding: 12px; }
       .nav-links .nav-contact { margin-top: 5px; text-align: center; }
 
-      .intro-grid { grid-template-columns: 1fr; gap: 44px; }
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
       .intro-image::after { inset: 14px -10px -14px 10px; }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+
       .newsletter-inner,
-      .cta-inner { align-items: flex-start; flex-direction: column; }
+      .cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .newsletter-form { width: 100%; }
     }
 
@@ -623,7 +672,13 @@
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 230px; }
       .intro, .explore { padding: 64px 0; }
-      .newsletter-form { align-items: stretch; flex-direction: column; border-radius: 18px; }
+
+      .newsletter-form {
+        align-items: stretch;
+        flex-direction: column;
+        border-radius: 18px;
+      }
+
       .newsletter-form input { min-height: 44px; }
       .newsletter-form .button { width: 100%; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
@@ -633,7 +688,13 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+
       .hero-slide { animation: none; }
       .hero-slide.s1 { opacity: 1; }
       .js .reveal { opacity: 1; transform: none; }
@@ -642,29 +703,37 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="/" aria-label="Map Kibera home">
         <span class="brand-logo">
-          <img src="/logo.jpeg" alt="Map Kibera" width="150" height="70">
+          <img src="logo.jpeg" alt="Map Kibera" width="150" height="70">
         </span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
         Menu
       </button>
 
       <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
-        <a href="/work" class="active" aria-current="page">Our Work</a>
-        <a href="/theme">Themes</a>
-        <a href="/about">About the Trust</a>
-        <a href="https://mapkibera.org/blog">Blog</a>
-        <a class="nav-contact" href="/about/contact">Get in touch</a>
+        <a href="/work/" class="active" aria-current="page">Our Work</a>
+        <a href="/theme/">Themes</a>
+        <a href="/about/">About the Trust</a>
+        <a href="https://mapkibera.org/blog/">Blog</a>
+        <a class="nav-contact" href="/about/contact/">Get in touch</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="page-hero" aria-labelledby="page-title">
       <div class="hero-slides" aria-hidden="true">
         <div class="hero-slide s1"></div>
@@ -678,7 +747,7 @@
           <p class="eyebrow">Our work</p>
           <h1 id="page-title">Learn how we work and work with us.</h1>
           <p class="hero-copy">
-            Map Kibera does things differently. Centered in the community,
+            Map Kibera does things differently: community-centered,
             technically sophisticated, open and connected.
           </p>
         </div>
@@ -696,18 +765,24 @@
       </div>
     </nav>
 
-    <section class="intro">
+    <section class="intro" aria-labelledby="intro-title">
       <div class="container intro-grid">
         <figure class="intro-image reveal">
-          <img src="/img/2010-yetam-ken-108.jpg" alt="Map Kibera community members at work" width="800" height="533">
+          <img
+            src="img/2010-yetam-ken-108.jpg"
+            alt="Map Kibera community members working together"
+            width="800"
+            height="533"
+            loading="lazy"
+          >
         </figure>
 
         <div class="reveal">
           <p class="eyebrow">How we work</p>
-          <h2>Learn how we work and work with us</h2>
+          <h2 id="intro-title">Community-led work that makes a difference</h2>
           <p class="intro-lead">
-            Map Kibera does things differently. Centered in the community,
-            technically sophisticated, open and connected.
+            Map Kibera brings local knowledge and practical technology
+            together to help communities tell their own stories and shape change.
           </p>
           <ul class="pillars" aria-label="Our approach">
             <li>Community-centered</li>
@@ -719,11 +794,11 @@
       </div>
     </section>
 
-    <section class="explore">
+    <section class="explore" aria-labelledby="explore-title">
       <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow">Explore</p>
-          <h2>Find out more about our work.</h2>
+          <h2 id="explore-title">Find out more about our work.</h2>
         </div>
 
         <div class="cards">
@@ -758,26 +833,41 @@
       </div>
     </section>
 
-    <section class="cta">
+    <section class="cta" aria-labelledby="cta-title">
       <div class="container cta-inner">
         <div>
-          <h2>Want to work with Map Kibera?</h2>
+          <h2 id="cta-title">Want to work with Map Kibera?</h2>
           <p>Get in touch and tell us what you have in mind.</p>
         </div>
-        <a class="button button-dark" href="/about/contact">Contact us <span aria-hidden="true">→</span></a>
+        <a class="button button-dark" href="/about/contact/">
+          Contact us <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
-    <section class="newsletter">
+    <section class="newsletter" aria-labelledby="newsletter-title">
       <div class="container newsletter-inner">
         <div>
           <p class="eyebrow">Stay connected</p>
-          <h2>Subscribe to our mailing list.</h2>
+          <h2 id="newsletter-title">Subscribe to our mailing list.</h2>
           <p>News and stories from our community work.</p>
         </div>
-        <form class="newsletter-form" action="https://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d" method="post" target="_blank">
+
+        <form
+          class="newsletter-form"
+          action="https://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d"
+          method="post"
+          target="_blank"
+        >
           <label class="sr-only" for="mce-EMAIL">Email address</label>
-          <input type="email" name="EMAIL" id="mce-EMAIL" placeholder="Your email address" required>
+          <input
+            type="email"
+            name="EMAIL"
+            id="mce-EMAIL"
+            placeholder="Your email address"
+            autocomplete="email"
+            required
+          >
           <button class="button" type="submit">Subscribe</button>
         </form>
       </div>
@@ -790,15 +880,20 @@
         <div class="footer-about">
           <a class="brand" href="/" aria-label="Map Kibera home">
             <span class="brand-logo">
-              <img src="/logo.jpeg" alt="Map Kibera" width="150" height="70">
+              <img src="logo.jpeg" alt="Map Kibera" width="150" height="70" loading="lazy">
             </span>
           </a>
           <p>Community-led mapping, media, and advocacy in Nairobi, Kenya.</p>
-          <a class="social-link" href="https://twitter.com/mapkibera" target="_blank" rel="noopener noreferrer">Follow us</a>
+          <a
+            class="social-link"
+            href="https://twitter.com/mapkibera"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Follow us</a>
         </div>
 
         <div class="footer-column">
-          <h3><a href="/work">Our Work</a></h3>
+          <h3><a href="/work/">Our Work</a></h3>
           <a href="/work/">Work</a>
           <a href="/work/methods/">Methods</a>
           <a href="/work/locations/">Locations</a>
@@ -807,7 +902,7 @@
         </div>
 
         <div class="footer-column">
-          <h3><a href="/theme">Themes / Data</a></h3>
+          <h3><a href="/theme/">Themes / Data</a></h3>
           <a href="/theme/">About</a>
           <a href="/theme/security/">Security</a>
           <a href="/theme/watsan/">Water Sanitation</a>
@@ -818,7 +913,7 @@
         </div>
 
         <div class="footer-column">
-          <h3><a href="/about">Map Kibera Trust</a></h3>
+          <h3><a href="/about/">Map Kibera Trust</a></h3>
           <a href="/about/">About</a>
           <a href="/about/members/">Members</a>
           <a href="/about/staff-board/">Board</a>
@@ -849,22 +944,35 @@
     menuButton.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
     });
 
-    // Scroll reveal
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+      }
+    });
+
     const revealItems = document.querySelectorAll(".reveal");
+
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
+      const observer = new IntersectionObserver((entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in");
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.15 });
-      revealItems.forEach((el) => observer.observe(el));
+      }, { threshold: 0.12 });
+
+      revealItems.forEach((item) => observer.observe(item));
     } else {
-      revealItems.forEach((el) => el.classList.add("in"));
+      revealItems.forEach((item) => item.classList.add("in"));
     }
   </script>
 </body>
