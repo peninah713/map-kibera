@@ -8,7 +8,7 @@
   <title>Map Kibera | Themes &amp; Data</title>
   <meta name="description" content="Explore Map Kibera's community data and reporting on issues that matter in Nairobi's informal settlements.">
 
-  <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="logo.jpeg" type="image/jpeg">
 
   <style>
     :root {
@@ -91,8 +91,8 @@
 
     .brand-logo img {
       display: block;
-      max-width: 100%;
-      max-height: 100%;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
     }
 
@@ -214,15 +214,58 @@
       cursor: pointer;
     }
 
-    /* Page introduction */
+    /* Hero with animated background images */
     .page-hero {
       position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: 520px;
+      align-items: center;
       overflow: hidden;
-      padding: 86px 0 78px;
+      padding: 110px 0 100px;
       color: var(--white);
-      background:
-        radial-gradient(ellipse at 85% 15%, rgba(244,123,32,.22), transparent 38%),
-        linear-gradient(135deg, #171411, #080808 72%);
+      background: var(--black);
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      opacity: 0;
+      animation: hero-fade 24s infinite;
+    }
+
+    .hero-slide.s1 { background-image: url("5.jpg"); }
+    .hero-slide.s2 { background-image: url("6.jpg"); animation-delay: 6s; }
+    .hero-slide.s3 { background-image: url("7.jpg"); animation-delay: 12s; }
+    .hero-slide.s4 { background-image: url("8.jpg"); animation-delay: 18s; }
+
+    @keyframes hero-fade {
+      0%   { opacity: 0; transform: scale(1); }
+      6%   { opacity: 1; }
+      25%  { opacity: 1; }
+      31%  { opacity: 0; transform: scale(1.08); }
+      100% { opacity: 0; transform: scale(1.08); }
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.82),
+        rgba(0,0,0,.55) 65%,
+        rgba(0,0,0,.3)
+      );
     }
 
     .hero-content { max-width: 850px; }
@@ -250,7 +293,7 @@
     .hero-copy {
       max-width: 660px;
       margin: 22px 0 0;
-      color: rgba(255,255,255,.78);
+      color: rgba(255,255,255,.82);
       font-size: 1.12rem;
     }
 
@@ -621,7 +664,7 @@
       .container { width: min(var(--max-width), calc(100% - 28px)); }
       .nav-wrap { min-height: 76px; }
       .brand-logo { width: 120px; height: 54px; }
-      .page-hero { padding: 66px 0; }
+      .page-hero { min-height: 460px; padding: 66px 0; }
       .intro-section { padding: 56px 0 64px; }
       .themes-section { padding-bottom: 66px; }
       .theme-grid { grid-template-columns: 1fr; }
@@ -651,6 +694,12 @@
       *,
       *::before,
       *::after { transition-duration: .01ms !important; }
+
+      .hero-slide {
+        animation: none;
+      }
+
+      .hero-slide.s1 { opacity: 1; }
     }
   </style>
 </head>
@@ -658,9 +707,9 @@
 <body>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="Map Kibera home">
+      <a aria-label="Map Kibera home" class="brand" href="/">
         <span class="brand-logo">
-          <img src="/img/logo.jpeg" alt="Map Kibera" width="150" height="66">
+          <img src="logo.jpeg" alt="Map Kibera" width="150" height="66">
         </span>
       </a>
 
@@ -670,14 +719,14 @@
       </button>
 
       <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
+        <a href="/">Home</a>
 
         <div class="nav-item">
           <button class="nav-trigger" type="button" aria-expanded="false">Our Work</button>
           <ul class="dropdown">
-            <li><a href="work.html">Overview</a></li>
-            <li><a href="methods.html">Methods</a></li>
-            <li><a href="locations.html">Locations</a></li>
+            <li><a href="/work">Overview</a></li>
+            <li><a href="/methods">Methods</a></li>
+            <li><a href="/locations">Locations</a></li>
             <li><a href="tools.html">Tools</a></li>
             <li><a href="with-us.html">Work With Us</a></li>
           </ul>
@@ -686,7 +735,7 @@
         <div class="nav-item">
           <button class="nav-trigger active" type="button" aria-expanded="false">Themes</button>
           <ul class="dropdown">
-            <li><a href="theme.html" class="active" aria-current="page">Overview</a></li>
+            <li><a aria-current="page" class="active" href="/theme">Overview</a></li>
             <li><a href="security.html">Security</a></li>
             <li><a href="watsan.html">Water Sanitation</a></li>
             <li><a href="health.html">Health</a></li>
@@ -718,6 +767,13 @@
 
   <main>
     <section class="page-hero">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide s1"></div>
+        <div class="hero-slide s2"></div>
+        <div class="hero-slide s3"></div>
+        <div class="hero-slide s4"></div>
+      </div>
+
       <div class="container hero-content">
         <p class="eyebrow">Themes / Community data</p>
         <h1>Explore the issues shaping life in Nairobi’s informal settlements.</h1>
@@ -731,7 +787,7 @@
     <nav class="theme-nav" aria-label="Theme pages">
       <div class="container">
         <ul>
-          <li><a href="theme.html" class="active" aria-current="page">Overview</a></li>
+          <li><a aria-current="page" class="active" href="/theme">Overview</a></li>
           <li><a href="security.html">Security</a></li>
           <li><a href="watsan.html">Water &amp; sanitation</a></li>
           <li><a href="health.html">Health</a></li>
@@ -834,9 +890,9 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
-          <a class="brand" href="index.html" aria-label="Map Kibera home">
+          <a aria-label="Map Kibera home" class="brand" href="/">
             <span class="brand-logo">
-              <img src="/img/logo.jpeg" alt="Map Kibera" width="150" height="66">
+              <img src="logo.jpeg" alt="Map Kibera" width="150" height="66">
             </span>
           </a>
           <p>Community-led mapping, media, and advocacy in Nairobi, Kenya.</p>
@@ -845,17 +901,17 @@
         </div>
 
         <div class="footer-column">
-          <h3><a href="work.html">Our Work</a></h3>
-          <a href="work.html">Work</a>
-          <a href="methods.html">Methods</a>
-          <a href="locations.html">Locations</a>
+          <h3><a href="/work">Our Work</a></h3>
+          <a href="/work">Work</a>
+          <a href="/methods">Methods</a>
+          <a href="/locations">Locations</a>
           <a href="tools.html">Tools</a>
           <a href="with-us.html">Work With Us</a>
         </div>
 
         <div class="footer-column">
-          <h3><a href="theme.html">Themes / Data</a></h3>
-          <a href="theme.html">About</a>
+          <h3><a href="/theme">Themes / Data</a></h3>
+          <a href="/theme">About</a>
           <a href="security.html">Security</a>
           <a href="watsan.html">Water Sanitation</a>
           <a href="health.html">Health</a>
