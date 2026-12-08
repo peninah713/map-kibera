@@ -2,32 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Hosted on Netlify. Build/deploy for free: https://netlify.new/ -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
-  <meta name="description" content="Explore ways to collaborate with Map Kibera on community-led mapping, media, and advocacy.">
 
   <title>Map Kibera | Work With Us</title>
+  <meta name="description" content="Explore ways to collaborate with Map Kibera on community-led mapping, media, and advocacy.">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Map Kibera | Work With Us">
+  <meta property="og:description" content="Collaborate with Map Kibera on community-led mapping, media, and advocacy.">
+  <meta property="og:image" content="logo.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="logo.jpeg" type="image/jpeg">
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="SITEURLGOESHERE/blog.rss">
-  <link rel="stylesheet" href="/site.css">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="preload" as="image" href="1.jpg" fetchpriority="high">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "Map Kibera Trust",
+    "description": "Community-led mapping, media, and advocacy in Kibera, Mathare, and Mukuru, Nairobi.",
+    "sameAs": ["https://twitter.com/mapkibera"]
+  }
+  </script>
 
   <style>
     :root {
-      --ink: #171513;
+      --ink: #111;
       --black: #0a0a0a;
-      --muted: #6c665f;
-      --orange: #f47b20;
-      --yellow: #f4b544;
-      --cream: #fff8f1;
+      --muted: #5f5b4d;
+      --orange: #f28c28;
+      --orange-hover: #ffa94f;
+      --gold: #a85312;
+      --cream: #faf8ee;
       --white: #fff;
-      --line: #f0e4d9;
+      --line: #ece8d6;
+      --shadow: 0 20px 55px rgba(0, 0, 0, .14);
+      --radius: 22px;
       --max-width: 1160px;
     }
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
 
     body {
       margin: 0;
@@ -38,91 +65,222 @@
       line-height: 1.65;
     }
 
-    img { max-width: 100%; height: auto; }
-
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
+
+    h1, h2, h3 { text-wrap: balance; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--orange);
+      color: var(--black);
+      font-weight: 800;
+      text-decoration: none;
+      transform: translateY(-200%);
+      transition: transform .2s ease;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
 
     .container {
       width: min(var(--max-width), calc(100% - 40px));
       margin-inline: auto;
     }
 
-    /* Header */
-    .site-header {
-      position: relative;
-      z-index: 5;
-      color: var(--white);
-      background: var(--black);
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
     }
 
-    .header-inner {
+    /* Header and dropdown navigation */
+    .site-header {
+      position: absolute;
+      z-index: 10;
+      inset: 0 0 auto;
+      color: var(--white);
+    }
+
+    .nav-wrap {
       min-height: 88px;
+      padding: 9px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 28px;
-      border-bottom: 1px solid rgba(255,255,255,.14);
+      border-bottom: 1px solid rgba(255,255,255,.25);
     }
 
     .brand {
       display: inline-flex;
       flex: 0 0 auto;
+      align-items: center;
+      color: var(--white);
       text-decoration: none;
     }
 
     .brand-logo {
-      display: grid;
+      display: block;
       width: 150px;
-      height: 66px;
-      place-items: center;
+      height: 70px;
       overflow: hidden;
-      border-radius: 10px;
+      border-radius: 14px;
       background: var(--white);
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
     }
 
     .brand-logo img {
-      display: block;
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
 
-    .main-nav {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
-    .main-nav a {
-      color: rgba(255,255,255,.9);
-      font-size: .94rem;
-      font-weight: 700;
+    .nav-links > a,
+    .nav-trigger {
+      color: rgba(255,255,255,.92);
+      font-size: .92rem;
+      font-weight: 650;
       text-decoration: none;
     }
 
-    .main-nav a:hover,
-    .main-nav a.active { color: var(--yellow); }
+    .nav-links > a:hover,
+    .nav-links > a.active,
+    .nav-trigger:hover,
+    .nav-trigger.active {
+      color: var(--orange);
+    }
+
+    .nav-item {
+      position: relative;
+      padding: 18px 0;
+    }
+
+    .nav-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .nav-trigger::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform .2s;
+    }
+
+    .nav-item.open .nav-trigger::after {
+      transform: rotate(225deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: -16px;
+      min-width: 230px;
+      margin: 0;
+      padding: 10px;
+      list-style: none;
+      border: 1px solid rgba(255,255,255,.14);
+      border-top: 3px solid var(--orange);
+      border-radius: 14px;
+      background: var(--black);
+      box-shadow: 0 24px 50px rgba(0,0,0,.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+    }
+
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown,
+    .nav-item.open .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: rgba(255,255,255,.88);
+      font-size: .88rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+
+    .dropdown a:hover,
+    .dropdown a.active {
+      background: var(--orange);
+      color: var(--black);
+    }
+
+    .nav-links .nav-contact {
+      padding: 10px 17px;
+      border: 1px solid var(--orange);
+      border-radius: 999px;
+      color: var(--orange);
+    }
+
+    .nav-links .nav-contact:hover {
+      background: var(--orange);
+      color: var(--black);
+    }
 
     .menu-toggle {
       display: none;
-      padding: 9px 13px;
-      border: 1px solid rgba(255,255,255,.55);
-      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 10px;
+      padding: 9px 12px;
       color: var(--white);
-      background: transparent;
+      background: rgba(0,0,0,.25);
       font: inherit;
       cursor: pointer;
     }
 
-    /* Hero slideshow */
+    /* Page hero */
     .page-hero {
-      position: relative;
-      isolation: isolate;
+      min-height: 480px;
       display: flex;
-      min-height: 440px;
       align-items: center;
+      position: relative;
       overflow: hidden;
-      padding: 78px 0;
+      isolation: isolate;
       color: var(--white);
       background: var(--black);
     }
@@ -136,23 +294,24 @@
     .hero-slide {
       position: absolute;
       inset: 0;
-      background-position: center;
       background-size: cover;
+      background-position: center;
       opacity: 0;
-      animation: hero-fade 24s infinite;
+      animation: hero-slide 24s linear infinite;
     }
 
-    .hero-slide.s1 { background-image: url("5.jpg"); }
-    .hero-slide.s2 { background-image: url("6.jpg"); animation-delay: 6s; }
-    .hero-slide.s3 { background-image: url("7.jpg"); animation-delay: 12s; }
-    .hero-slide.s4 { background-image: url("8.jpg"); animation-delay: 18s; }
+    /* 1–4.jpg are known to exist on the deploy (used on Home and Locations). */
+    .hero-slide.s1 { background-image: url("1.jpg"); }
+    .hero-slide.s2 { background-image: url("2.jpg"); animation-delay: 6s; }
+    .hero-slide.s3 { background-image: url("3.jpg"); animation-delay: 12s; }
+    .hero-slide.s4 { background-image: url("4.jpg"); animation-delay: 18s; }
 
-    @keyframes hero-fade {
-      0% { opacity: 0; transform: scale(1); }
-      6% { opacity: 1; }
-      25% { opacity: 1; }
-      31% { opacity: 0; transform: scale(1.08); }
-      100% { opacity: 0; transform: scale(1.08); }
+    @keyframes hero-slide {
+      0%   { opacity: 0; transform: scale(1); }
+      6%   { opacity: 1; }
+      25%  { opacity: 1; }
+      31%  { opacity: 0; transform: scale(1.12); }
+      100% { opacity: 0; transform: scale(1.12); }
     }
 
     .page-hero::before {
@@ -160,76 +319,81 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(
-        90deg,
-        rgba(0,0,0,.82),
-        rgba(0,0,0,.55) 65%,
-        rgba(0,0,0,.3)
-      );
+      background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.68) 55%, rgba(0,0,0,.4) 100%);
     }
 
-    .hero-content { max-width: 780px; }
-
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--orange);
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .page-hero h1 {
-      margin: 0;
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      line-height: 1.05;
-      letter-spacing: -.05em;
-    }
-
-    .hero-copy {
-      max-width: 650px;
-      margin: 20px 0 0;
-      color: rgba(255,255,255,.85);
-      font-size: 1.1rem;
-    }
-
-    /* Work sub-navigation */
-    .work-nav {
-      background: var(--cream);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .work-nav ul {
-      display: flex;
-      gap: 10px;
-      margin: 0;
-      padding: 16px 0;
-      overflow-x: auto;
-      list-style: none;
-    }
-
-    .work-nav a {
-      display: block;
-      padding: 9px 16px;
-      border: 1px solid #e8d9cb;
-      border-radius: 999px;
-      background: var(--white);
-      font-size: .9rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background .2s, border-color .2s, transform .2s;
-    }
-
-    .work-nav a:hover,
-    .work-nav a.active {
-      transform: translateY(-1px);
-      border-color: var(--orange);
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 6px;
       background: var(--orange);
     }
 
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      padding: 150px 0 80px;
+    }
+
+    .page-hero .eyebrow { color: var(--orange); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.02;
+      letter-spacing: -.06em;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+      margin: 22px 0 0;
+      color: rgba(255,255,255,.88);
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+    }
+
+    /* Sub navigation (black sticky — matches Locations and Tools) */
+    .subnav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--black);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .subnav ul {
+      display: flex;
+      gap: 8px;
+      margin: 0;
+      padding: 12px 0;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .subnav a {
+      display: block;
+      padding: 9px 18px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px;
+      color: rgba(255,255,255,.9);
+      font-size: .88rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .subnav a:hover,
+    .subnav a.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--black);
+    }
+
     /* Main content */
-    .main-content { padding: 74px 0 90px; }
+    .main-content { padding: 74px 0 40px; }
 
     .content-card {
       display: grid;
@@ -238,42 +402,47 @@
       gap: clamp(30px, 6vw, 72px);
       padding: clamp(26px, 5vw, 56px);
       border: 1px solid var(--line);
-      border-radius: 22px;
+      border-radius: var(--radius);
       background: var(--cream);
     }
 
-    .content-copy .eyebrow { color: #b94d08; }
+    .content-copy .eyebrow { color: var(--gold); }
 
     .content-copy h2 {
       margin: 0 0 18px;
       font-size: clamp(2rem, 4.5vw, 3.2rem);
-      line-height: 1.1;
-      letter-spacing: -.045em;
+      line-height: 1.08;
+      letter-spacing: -.05em;
     }
 
     .content-copy p {
-      margin: 0 0 18px;
+      margin: 0 0 22px;
       color: var(--muted);
       font-size: 1.06rem;
     }
 
-    .contact-link {
+    .button {
       display: inline-flex;
-      min-height: 48px;
+      min-height: 49px;
       align-items: center;
       justify-content: center;
-      padding: 11px 21px;
+      gap: 9px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
       border-radius: 999px;
-      color: var(--ink);
       background: var(--orange);
+      color: var(--black);
+      font-size: .92rem;
       font-weight: 800;
       text-decoration: none;
-      transition: background .2s, transform .2s;
+      white-space: nowrap;
+      transition: transform .2s, background .2s;
+      cursor: pointer;
     }
 
-    .contact-link:hover {
+    .button:hover {
       transform: translateY(-2px);
-      background: #ff984d;
+      background: var(--orange-hover);
     }
 
     .feature-image {
@@ -286,48 +455,196 @@
       box-shadow: 0 16px 36px rgba(35,20,10,.14);
     }
 
+    /* Ways to collaborate */
+    .collab-section { padding: 60px 0 80px; }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -.05em;
+    }
+
+    .section-heading > p:last-child {
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 4px 18px rgba(0,0,0,.04);
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange);
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--black);
+      color: var(--orange);
+      font-size: 1.35rem;
+    }
+
+    .card h3 {
+      margin: 22px 0 8px;
+      font-size: 1.2rem;
+      letter-spacing: -.025em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    /* Newsletter */
+    .newsletter {
+      padding: 55px 0;
+      background: #151515;
+      color: var(--white);
+    }
+
+    .newsletter-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .newsletter h2 {
+      max-width: 520px;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+    }
+
+    .newsletter p {
+      margin: 10px 0 0;
+      color: rgba(255,255,255,.72);
+    }
+
+    .newsletter .eyebrow { color: var(--orange); }
+
+    .newsletter-form {
+      display: flex;
+      width: min(100%, 440px);
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--white);
+    }
+
+    .newsletter-form input {
+      width: 100%;
+      min-width: 0;
+      padding: 0 14px;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+      font: inherit;
+    }
+
+    .newsletter-form input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+      border-radius: 8px;
+    }
+
+    .newsletter-form button {
+      flex: 0 0 auto;
+      border: 0;
+      cursor: pointer;
+    }
+
     /* Footer */
     .site-footer {
-      padding: 48px 0 22px;
-      color: rgba(255,255,255,.75);
+      padding: 55px 0 25px;
+      color: rgba(255,255,255,.78);
       background: var(--black);
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 28px;
-      padding-bottom: 32px;
+      grid-template-columns: 1.4fr repeat(4, 1fr);
+      gap: 34px;
+      padding-bottom: 40px;
     }
 
-    .footer-grid h3 {
-      margin: 0 0 12px;
-      color: var(--orange);
-      font-size: 1rem;
-    }
-
-    .footer-grid h3 a,
-    .footer-grid .links a,
-    .footer-blog a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .footer-grid .links a {
-      display: block;
-      width: fit-content;
-      margin: 7px 0;
+    .footer-about p {
+      max-width: 260px;
+      margin: 16px 0 12px;
+      color: rgba(255,255,255,.62);
       font-size: .9rem;
     }
 
-    .footer-grid .links a:hover,
-    .footer-blog a:hover { color: var(--orange); }
+    .social-link {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--orange);
+      border-radius: 999px;
+      color: var(--orange);
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      background: var(--orange);
+      color: var(--black);
+    }
+
+    .footer-column h3 {
+      margin: 0 0 14px;
+      color: var(--orange);
+      font-size: .91rem;
+    }
+
+    .footer-column h3 a { text-decoration: none; }
+
+    .footer-column > a {
+      display: block;
+      width: fit-content;
+      margin: 8px 0;
+      color: rgba(255,255,255,.68);
+      font-size: .86rem;
+      text-decoration: none;
+    }
+
+    .footer-column > a:hover { color: var(--orange); }
 
     .footer-bottom {
-      padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,.15);
-      color: rgba(255,255,255,.55);
-      font-size: .84rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.52);
+      font-size: .8rem;
     }
 
     :focus-visible {
@@ -335,181 +652,480 @@
       outline-offset: 4px;
     }
 
-    @media (max-width: 760px) {
-      .header-inner { min-height: 76px; }
-      .brand-logo { width: 120px; height: 54px; }
+    /* Scroll reveal */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .js .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .js .cards .reveal:nth-child(2) { transition-delay: .12s; }
+    .js .cards .reveal:nth-child(3) { transition-delay: .24s; }
+
+    @media (max-width: 850px) {
       .menu-toggle { display: block; }
 
-      .main-nav {
+      .nav-links {
         position: absolute;
-        top: 76px;
-        right: 14px;
-        left: 14px;
+        top: calc(100% + 6px);
+        right: 20px;
+        left: 20px;
         display: none;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
         padding: 12px;
-        border: 1px solid rgba(255,255,255,.16);
-        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 16px;
         background: var(--black);
+        box-shadow: var(--shadow);
       }
 
-      .main-nav.open { display: flex; }
-      .main-nav a { padding: 12px; }
-      .page-hero { min-height: 380px; padding: 60px 0; }
+      .nav-links.open { display: flex; }
+      .nav-links > a { padding: 12px; }
+      .nav-links .nav-contact { margin-top: 5px; text-align: center; }
+      .nav-item { padding: 0; }
+
+      .nav-trigger {
+        width: 100%;
+        justify-content: space-between;
+        padding: 12px;
+      }
+
+      .dropdown {
+        position: static;
+        display: none;
+        min-width: 0;
+        margin: 0 0 6px 10px;
+        padding: 4px 0 4px 10px;
+        border: 0;
+        border-left: 2px solid var(--orange);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .nav-item:hover .dropdown,
+      .nav-item:focus-within .dropdown { display: none; }
+      .nav-item.open .dropdown { display: block; }
+
       .content-card { grid-template-columns: 1fr; }
       .feature-image { min-height: 220px; max-height: 360px; }
-      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .newsletter-inner { align-items: flex-start; flex-direction: column; }
+      .newsletter-form { width: 100%; }
     }
 
-    @media (max-width: 480px) {
-      .container { width: calc(100% - 28px); }
-      .main-content { padding: 48px 0  sixty; }
-      .footer-grid { grid-template-columns: 1fr; }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, var(--max-width)); }
+      .brand-logo { width: 120px; height: 56px; }
+      .page-hero { min-height: 440px; }
+      .hero-content { padding: 130px 0 64px; }
+      .main-content { padding: 48px 0 20px; }
+      .collab-section { padding: 40px 0 60px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 220px; }
+      .newsletter-form { align-items: stretch; flex-direction: column; border-radius: 18px; }
+      .newsletter-form input { min-height: 44px; }
+      .newsletter-form .button { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+      .footer-about { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
       .hero-slide { animation: none; }
       .hero-slide.s1 { opacity: 1; }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Map Kibera home">
+    <div class="container nav-wrap">
+      <a aria-label="Map Kibera home" class="brand" href="/">
         <span class="brand-logo">
-          <img src="logo.jpeg" alt="Map Kibera" width="150" height="66">
+          <img src="logo.jpeg" alt="" width="150" height="70" decoding="async" fetchpriority="high">
         </span>
       </a>
 
-      <button class="menu-toggle" type="button"
-        aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
+        Menu
+      </button>
 
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a class="active" href="/work">Our Work</a>
-        <a href="/theme">Themes</a>
-        <a href="/about">About the Trust</a>
-        <a href="http://mapkibera.org/blog">Blog</a>
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+
+        <div class="nav-item">
+          <button
+            class="nav-trigger active"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="dropdown-work"
+          >
+            Our Work
+          </button>
+          <ul class="dropdown" id="dropdown-work">
+            <li><a href="/work">Overview</a></li>
+            <li><a href="/methods">Methods</a></li>
+            <li><a href="/locations">Locations</a></li>
+            <li><a href="/tools">Tools</a></li>
+            <li><a aria-current="page" class="active" href="/with-us">Work With Us</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-item">
+          <button
+            class="nav-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="dropdown-themes"
+          >
+            Themes
+          </button>
+          <ul class="dropdown" id="dropdown-themes">
+            <li><a href="/theme">Overview</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="watsan.html">Water Sanitation</a></li>
+            <li><a href="health.html">Health</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="imagery.html">Imagery</a></li>
+            <li><a href="download.html">Download</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-item">
+          <button
+            class="nav-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="dropdown-about"
+          >
+            About the Trust
+          </button>
+          <ul class="dropdown" id="dropdown-about">
+            <li><a href="about.html">About</a></li>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="staff-board.html">Board</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="volunteers.html">Volunteers</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <a href="blog.html">Blog</a>
+        <a class="nav-contact" href="contact.html">Get in touch</a>
       </nav>
     </div>
   </header>
 
-  <section class="page-hero">
-    <div class="hero-slides" aria-hidden="true">
-      <div class="hero-slide s1"></div>
-      <div class="hero-slide s2"></div>
-      <div class="hero-slide s3"></div>
-      <div class="hero-slide s4"></div>
-    </div>
-
-    <div class="container hero-content">
-      <p class="eyebrow">Our work / Collaboration</p>
-      <h1>Work with us.</h1>
-      <p class="hero-copy">
-        We welcome thoughtful ideas and collaborations that support
-        community-led mapping, media, and advocacy.
-      </p>
-    </div>
-  </section>
-
-  <nav class="work-nav" aria-label="Our work pages">
-    <div class="container">
-      <ul>
-        <li><a href="methods.html">Methods</a></li>
-        <li><a href="locations,html">Locations</a></li>
-        <li><a href="tools.html">Tools</a></li>
-        <li><a href="with-us.html">Work With Us</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <main class="container main-content">
-    <section class="content-card">
-      <div class="content-copy">
-        <p class="eyebrow">Let’s collaborate</p>
-        <h2>Have an idea to work together?</h2>
-        <p>
-          We love to discuss ideas. Read more about what we do, and if it
-          resonates with your project, get in touch. We’re interested in
-          collaboration that puts local knowledge and community voices first.
-        </p>
-        <a class="contact-link" href="contact,html">Get in touch</a>
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide s1"></div>
+        <div class="hero-slide s2"></div>
+        <div class="hero-slide s3"></div>
+        <div class="hero-slide s4"></div>
       </div>
 
-      <img
-        class="feature-image"
-        src="4.jpg"
-        alt="Map Kibera community members working together"
-        loading="lazy">
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">Our work / Collaboration</p>
+          <h1 id="page-title">Work with us.</h1>
+          <p class="hero-copy">
+            We welcome thoughtful ideas and collaborations that support
+            community-led mapping, media, and advocacy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="subnav" aria-label="Our work sections">
+      <div class="container">
+        <ul>
+          <li><a href="/methods">Methods</a></li>
+          <li><a href="/locations">Locations</a></li>
+          <li><a href="/tools">Tools</a></li>
+          <li><a aria-current="page" class="active" href="/with-us">Work With Us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container main-content">
+      <section class="content-card reveal" aria-labelledby="collab-title">
+        <div class="content-copy">
+          <p class="eyebrow">Let's collaborate</p>
+          <h2 id="collab-title">Have an idea to work together?</h2>
+          <p>
+            We love to discuss ideas. Read more about what we do, and if it
+            resonates with your project, get in touch. We're interested in
+            collaboration that puts local knowledge and community voices first.
+          </p>
+          <a class="button" href="contact.html">Get in touch <span aria-hidden="true">→</span></a>
+        </div>
+
+        <img
+          class="feature-image"
+          src="4.jpg"
+          alt="Map Kibera community members working together"
+          loading="lazy"
+          decoding="async"
+          width="800"
+          height="600">
+      </section>
+    </div>
+
+    <section class="collab-section" aria-labelledby="ways-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Ways we work together</p>
+          <h2 id="ways-title">A few starting points.</h2>
+          <p>
+            Every collaboration is different. These are some common ways
+            partners and communities work with us.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">⌕</div>
+            <h3>Research partnerships</h3>
+            <p>
+              Partner with us on studies, data collection, or reports that
+              draw on our community networks and mapping data.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">◉</div>
+            <h3>Media collaborations</h3>
+            <p>
+              Co-produce video, photo, or written storytelling with community
+              journalists who know their neighborhoods best.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">⌖</div>
+            <h3>Mapping projects</h3>
+            <p>
+              Partner on mapping services, infrastructure, or community assets,
+              using open data and open tools.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="container newsletter-inner">
+        <div>
+          <p class="eyebrow">Stay connected</p>
+          <h2 id="newsletter-title">Get updates from Map Kibera.</h2>
+          <p>News and stories from our community work.</p>
+        </div>
+
+        <form
+          class="newsletter-form"
+          action="https://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d"
+          method="post"
+          target="_blank"
+          aria-label="Newsletter signup"
+        >
+          <label class="sr-only" for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            name="EMAIL"
+            placeholder="Your email address"
+            autocomplete="email"
+            required
+          >
+          <button class="button" type="submit">Subscribe</button>
+
+          <!-- Mailchimp honeypot -->
+          <div aria-hidden="true" style="position:absolute;left:-5000px;">
+            <input type="text" name="b_d96a4d401d5545ac3b07d7da4_97ff270c9d" tabindex="-1" value="">
+          </div>
+        </form>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <h3>Connect</h3>
-          <p><a href="https://twitter.com/mapkibera">Follow us</a></p>
-          <p><a href="/about/contact/">Contact us</a></p>
+        <div class="footer-about">
+          <a aria-label="Map Kibera home" class="brand" href="/">
+            <span class="brand-logo">
+              <img src="logo.jpeg" alt="" width="150" height="70" loading="lazy" decoding="async">
+            </span>
+          </a>
+          <p>Community-led mapping, media, and advocacy in Nairobi, Kenya.</p>
+          <a class="social-link" href="https://twitter.com/mapkibera" target="_blank" rel="noopener noreferrer">Follow us</a>
         </div>
 
-        <div>
+        <div class="footer-column">
           <h3><a href="/work">Our Work</a></h3>
-          <div class="links">
-            <a href="/work/">Work</a>
-            <a href="/work/methods/">Methods</a>
-            <a href="/work/locations/">Locations</a>
-            <a href="/work/tools/">Tools</a>
-            <a href="/work/with-us/">Work With Us</a>
-          </div>
+          <a href="/work">Work</a>
+          <a href="/methods">Methods</a>
+          <a href="/locations">Locations</a>
+          <a href="/tools">Tools</a>
+          <a href="/with-us">Work With Us</a>
         </div>
 
-        <div>
+        <div class="footer-column">
           <h3><a href="/theme">Themes / Data</a></h3>
-          <div class="links">
-            <a href="/theme/">About</a>
-            <a href="/theme/security/">Security</a>
-            <a href="/theme/watsan/">Water Sanitation</a>
-            <a href="/theme/health/">Health</a>
-            <a href="/theme/education/">Education</a>
-            <a href="/theme/imagery/">Imagery</a>
-            <a href="/theme/download/">Download</a>
-          </div>
+          <a href="/theme">About</a>
+          <a href="security.html">Security</a>
+          <a href="watsan.html">Water Sanitation</a>
+          <a href="health.html">Health</a>
+          <a href="education.html">Education</a>
+          <a href="imagery.html">Imagery</a>
+          <a href="download.html">Download</a>
         </div>
 
-        <div>
-          <h3><a href="/about">Map Kibera Trust</a></h3>
-          <div class="links">
-            <a href="/about/">About</a>
-            <a href="/about/members/">Members</a>
-            <a href="/about/staff-board/">Board</a>
-            <a href="/about/partners/">Partners</a>
-            <a href="/about/volunteers/">Volunteers</a>
-            <a href="/about/media/">Media</a>
-            <a href="/about/research/">Research</a>
-            <a href="/about/contact/">Contact Us</a>
-          </div>
+        <div class="footer-column">
+          <h3><a href="about.html">Map Kibera Trust</a></h3>
+          <a href="about.html">About</a>
+          <a href="members.html">Members</a>
+          <a href="staff-board.html">Board</a>
+          <a href="partners.html">Partners</a>
+          <a href="volunteers.html">Volunteers</a>
+          <a href="media.html">Media</a>
+          <a href="research.html">Research</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Read our blog</h3>
+          <a href="blog.html">Map Kibera Blog →</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        © Map Kibera Trust · Making the invisible visible.
+        <span>© Map Kibera Trust</span>
+        <span>Making the invisible visible.</span>
       </div>
     </div>
   </footer>
 
   <script>
     const menuButton = document.querySelector(".menu-toggle");
-    const mainNav = document.querySelector("#main-nav");
+    const nav = document.querySelector("#primary-nav");
+    const navItems = document.querySelectorAll(".nav-item");
+
+    function closeAllDropdowns() {
+      navItems.forEach((item) => {
+        item.classList.remove("open");
+        const trigger = item.querySelector(".nav-trigger");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    function closeMobileNav(returnFocus = false) {
+      const wasOpen = nav.classList.contains("open");
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+      if (returnFocus && wasOpen) menuButton.focus();
+    }
 
     menuButton.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("open");
+      const isOpen = nav.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+      if (isOpen) {
+        const firstFocusable = nav.querySelector("a, button");
+        if (firstFocusable) firstFocusable.focus();
+      }
     });
+
+    navItems.forEach((item) => {
+      const trigger = item.querySelector(".nav-trigger");
+      trigger.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("open");
+        closeAllDropdowns();
+        item.classList.toggle("open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".nav-item")) {
+        closeAllDropdowns();
+      }
+      if (
+        !event.target.closest("#primary-nav") &&
+        !event.target.closest(".menu-toggle")
+      ) {
+        closeMobileNav();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeAllDropdowns();
+        closeMobileNav(true);
+      }
+    });
+
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a") && window.innerWidth <= 850) {
+        closeMobileNav();
+      }
+    });
+
+    // Scroll reveal
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((el) => observer.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add("in"));
+    }
   </script>
+
+  <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="893ab6fb-4257-45ec-b50f-b3e7ad8fd18a" data-app-host="app.netlify.com" data-account-tier="free"></script>
 </body>
 </html>
