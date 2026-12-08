@@ -2,26 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Hosted on Netlify. Build/deploy for free: https://netlify.new/ -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
 
   <title>Map Kibera | Locations</title>
   <meta name="description" content="Map Kibera was born in Kibera but works in marginalized communities across Nairobi and Kenya, including Kibera, Mathare and Mukuru.">
 
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Map Kibera | Locations">
+  <meta property="og:description" content="Where we work — Kibera, Mathare, and Mukuru, Nairobi.">
+  <meta property="og:image" content="logo.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="logo.jpeg">
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="preload" as="image" href="1.jpg" fetchpriority="high">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
   <script>document.documentElement.classList.add("js");</script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "Map Kibera Trust",
+    "description": "Community-led mapping, media, and advocacy in Kibera, Mathare, and Mukuru, Nairobi.",
+    "sameAs": ["https://twitter.com/mapkibera"]
+  }
+  </script>
+
   <style>
     :root {
-      --ink: #111111;
+      --ink: #111;
       --black: #0a0a0a;
       --muted: #5f5b4d;
-      --yellow: #ffd400;
-      --gold: #8a6d00;
+      --orange: #f28c28;
+      --orange-hover: #ffa94f;
+      --gold: #a85312;
       --cream: #faf8ee;
       --white: #fff;
       --line: #ece8d6;
@@ -32,19 +52,54 @@
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    html {
+      scroll-behavior: smooth;
+      /* Account for the sticky subnav (~66px) plus breathing room */
+      scroll-padding-top: 88px;
+    }
 
     body {
       margin: 0;
       color: var(--ink);
       background: var(--white);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.65;
     }
 
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
 
-    .sr-only { position: absolute; left: -9999px; }
+    h1, h2, h3 { text-wrap: balance; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--orange);
+      color: var(--black);
+      font-weight: 800;
+      text-decoration: none;
+      transform: translateY(-200%);
+      transition: transform .2s ease;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
 
     .container {
       width: min(var(--max-width), calc(100% - 40px));
@@ -60,12 +115,12 @@
       text-transform: uppercase;
     }
 
-    /* Header */
+    /* Header and dropdown navigation */
     .site-header {
       position: absolute;
-      z-index: 1000;
+      z-index: 10;
       inset: 0 0 auto;
-      color: white;
+      color: var(--white);
     }
 
     .nav-wrap {
@@ -80,8 +135,9 @@
 
     .brand {
       display: inline-flex;
+      flex: 0 0 auto;
       align-items: center;
-      color: white;
+      color: var(--white);
       text-decoration: none;
     }
 
@@ -91,42 +147,120 @@
       height: 70px;
       overflow: hidden;
       border-radius: 14px;
-      background: #fff;
+      background: var(--white);
       box-shadow: 0 6px 18px rgba(0,0,0,.25);
     }
 
     .brand-logo img {
-      display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 26px;
     }
 
-    .nav-links a {
+    .nav-links > a,
+    .nav-trigger {
       color: rgba(255,255,255,.92);
       font-size: .92rem;
       font-weight: 650;
       text-decoration: none;
     }
 
-    .nav-links a:hover,
-    .nav-links a.active { color: var(--yellow); }
+    .nav-links > a:hover,
+    .nav-links > a.active,
+    .nav-trigger:hover,
+    .nav-trigger.active {
+      color: var(--orange);
+    }
+
+    .nav-item {
+      position: relative;
+      padding: 18px 0;
+    }
+
+    .nav-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .nav-trigger::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform .2s;
+    }
+
+    .nav-item.open .nav-trigger::after {
+      transform: rotate(225deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: -16px;
+      min-width: 230px;
+      margin: 0;
+      padding: 10px;
+      list-style: none;
+      border: 1px solid rgba(255,255,255,.14);
+      border-top: 3px solid var(--orange);
+      border-radius: 14px;
+      background: var(--black);
+      box-shadow: 0 24px 50px rgba(0,0,0,.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+    }
+
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown,
+    .nav-item.open .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: rgba(255,255,255,.88);
+      font-size: .88rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+
+    .dropdown a:hover,
+    .dropdown a.active {
+      background: var(--orange);
+      color: var(--black);
+    }
 
     .nav-links .nav-contact {
       padding: 10px 17px;
-      border: 1px solid var(--yellow);
+      border: 1px solid var(--orange);
       border-radius: 999px;
-      color: var(--yellow);
+      color: var(--orange);
     }
 
     .nav-links .nav-contact:hover {
-      background: var(--yellow);
+      background: var(--orange);
       color: var(--black);
     }
 
@@ -135,8 +269,8 @@
       border: 1px solid rgba(255,255,255,.6);
       border-radius: 10px;
       padding: 9px 12px;
-      color: white;
-      background: transparent;
+      color: var(--white);
+      background: rgba(0,0,0,.25);
       font: inherit;
       cursor: pointer;
     }
@@ -149,7 +283,7 @@
       position: relative;
       overflow: hidden;
       isolation: isolate;
-      color: white;
+      color: var(--white);
       background: var(--black);
     }
 
@@ -194,7 +328,7 @@
       position: absolute;
       inset: auto 0 0;
       height: 6px;
-      background: var(--yellow);
+      background: var(--orange);
     }
 
     .hero-content {
@@ -202,7 +336,7 @@
       padding: 150px 0 80px;
     }
 
-    .page-hero .eyebrow { color: var(--yellow); }
+    .page-hero .eyebrow { color: var(--orange); }
 
     h1 {
       margin: 0;
@@ -222,7 +356,7 @@
     .subnav {
       position: sticky;
       top: 0;
-      z-index: 1000;
+      z-index: 900;
       background: var(--black);
       border-bottom: 1px solid rgba(255,255,255,.12);
     }
@@ -234,6 +368,7 @@
       padding: 12px 0;
       list-style: none;
       overflow-x: auto;
+      scrollbar-width: thin;
     }
 
     .subnav a {
@@ -251,8 +386,8 @@
 
     .subnav a:hover,
     .subnav a.active {
-      background: var(--yellow);
-      border-color: var(--yellow);
+      background: var(--orange);
+      border-color: var(--orange);
       color: var(--black);
     }
 
@@ -273,7 +408,7 @@
       max-width: 860px;
       margin: 0;
       padding-left: 26px;
-      border-left: 6px solid var(--yellow);
+      border-left: 6px solid var(--orange);
       font-size: clamp(1.1rem, 2.2vw, 1.4rem);
       font-weight: 500;
       line-height: 1.55;
@@ -296,7 +431,7 @@
       padding: 12px 24px;
       border-radius: 999px;
       background: var(--black);
-      color: var(--yellow);
+      color: var(--orange);
       font-size: .95rem;
       font-weight: 800;
       text-decoration: none;
@@ -305,7 +440,7 @@
 
     .jump a:hover {
       transform: translateY(-2px);
-      background: var(--yellow);
+      background: var(--orange);
       color: var(--black);
     }
 
@@ -342,7 +477,7 @@
     /* Call to action */
     .cta {
       padding: 60px 0;
-      background: var(--yellow);
+      background: var(--orange);
       color: var(--black);
     }
 
@@ -355,10 +490,7 @@
 
     .cta h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); }
 
-    .cta p {
-      margin: 8px 0 0;
-      font-weight: 500;
-    }
+    .cta p { margin: 8px 0 0; font-weight: 500; }
 
     .button {
       display: inline-flex;
@@ -369,23 +501,24 @@
       padding: 12px 22px;
       border: 1px solid transparent;
       border-radius: 999px;
-      background: var(--yellow);
+      background: var(--orange);
       color: var(--black);
       font-size: .92rem;
       font-weight: 800;
       text-decoration: none;
       white-space: nowrap;
       transition: transform .2s, background .2s;
+      cursor: pointer;
     }
 
     .button:hover {
       transform: translateY(-2px);
-      background: #ffe34d;
+      background: var(--orange-hover);
     }
 
     .button-dark {
       background: var(--black);
-      color: var(--yellow);
+      color: var(--orange);
     }
 
     .button-dark:hover { background: #222; }
@@ -394,7 +527,7 @@
     .newsletter {
       padding: 55px 0;
       background: #151515;
-      color: white;
+      color: var(--white);
     }
 
     .newsletter-inner {
@@ -414,7 +547,7 @@
       color: rgba(255,255,255,.72);
     }
 
-    .newsletter .eyebrow { color: var(--yellow); }
+    .newsletter .eyebrow { color: var(--orange); }
 
     .newsletter-form {
       display: flex;
@@ -422,7 +555,7 @@
       gap: 8px;
       padding: 6px;
       border-radius: 999px;
-      background: white;
+      background: var(--white);
     }
 
     .newsletter-form input {
@@ -436,10 +569,15 @@
       font: inherit;
     }
 
+    .newsletter-form input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+      border-radius: 8px;
+    }
+
     .newsletter-form button {
       flex: 0 0 auto;
       border: 0;
-      cursor: pointer;
     }
 
     /* Footer */
@@ -466,22 +604,22 @@
     .social-link {
       display: inline-block;
       padding: 8px 16px;
-      border: 1px solid var(--yellow);
+      border: 1px solid var(--orange);
       border-radius: 999px;
-      color: var(--yellow);
+      color: var(--orange);
       font-size: .84rem;
       font-weight: 700;
       text-decoration: none;
     }
 
     .social-link:hover {
-      background: var(--yellow);
+      background: var(--orange);
       color: var(--black);
     }
 
     .footer-column h3 {
       margin: 0 0 14px;
-      color: var(--yellow);
+      color: var(--orange);
       font-size: .91rem;
     }
 
@@ -496,7 +634,7 @@
       text-decoration: none;
     }
 
-    .footer-column > a:hover { color: var(--yellow); }
+    .footer-column > a:hover { color: var(--orange); }
 
     .footer-bottom {
       display: flex;
@@ -509,7 +647,7 @@
     }
 
     :focus-visible {
-      outline: 3px solid var(--yellow);
+      outline: 3px solid var(--orange);
       outline-offset: 4px;
     }
 
@@ -530,12 +668,15 @@
 
       .nav-links {
         position: absolute;
-        top: 82px;
+        top: calc(100% + 6px);
         right: 20px;
         left: 20px;
         display: none;
+        flex-direction: column;
         align-items: stretch;
         gap: 0;
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
         padding: 12px;
         border: 1px solid rgba(255,255,255,.2);
         border-radius: 16px;
@@ -543,9 +684,36 @@
         box-shadow: var(--shadow);
       }
 
-      .nav-links.open { display: flex; flex-direction: column; }
-      .nav-links a { padding: 12px; }
+      .nav-links.open { display: flex; }
+      .nav-links > a { padding: 12px; }
       .nav-links .nav-contact { margin-top: 5px; text-align: center; }
+      .nav-item { padding: 0; }
+
+      .nav-trigger {
+        width: 100%;
+        justify-content: space-between;
+        padding: 12px;
+      }
+
+      .dropdown {
+        position: static;
+        display: none;
+        min-width: 0;
+        margin: 0 0 6px 10px;
+        padding: 4px 0 4px 10px;
+        border: 0;
+        border-left: 2px solid var(--orange);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .nav-item:hover .dropdown,
+      .nav-item:focus-within .dropdown { display: none; }
+      .nav-item.open .dropdown { display: block; }
 
       .location-head { align-items: flex-start; flex-direction: column; gap: 10px; }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
@@ -573,7 +741,10 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
       .hero-slide { animation: none; }
       .hero-slide.s1 { opacity: 1; }
       .js .reveal { opacity: 1; transform: none; }
@@ -582,29 +753,98 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="Map Kibera home">
+      <a aria-label="Map Kibera home" class="brand" href="/">
         <span class="brand-logo">
-          <img src="logo.jpeg" alt="Map Kibera" width="150" height="70">
+          <img src="logo.jpeg" alt="" width="150" height="70" decoding="async" fetchpriority="high">
         </span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
         Menu
       </button>
 
       <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
-        <a href="work.html" class="active" aria-current="page">Our Work</a>
-        <a href="theme.html">Themes</a>
-        <a href="about.html">About the Trust</a>
+        <a href="/">Home</a>
+
+        <div class="nav-item">
+          <button
+            class="nav-trigger active"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="dropdown-work"
+          >
+            Our Work
+          </button>
+          <ul class="dropdown" id="dropdown-work">
+            <li><a href="/work">Overview</a></li>
+            <li><a href="/methods">Methods</a></li>
+            <li><a aria-current="page" class="active" href="/locations">Locations</a></li>
+            <li><a href="/tools">Tools</a></li>
+            <li><a href="/with-us">Work With Us</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-item">
+          <button
+            class="nav-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="dropdown-themes"
+          >
+            Themes
+          </button>
+          <ul class="dropdown" id="dropdown-themes">
+            <li><a href="/theme">Overview</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="watsan.html">Water Sanitation</a></li>
+            <li><a href="health.html">Health</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="imagery.html">Imagery</a></li>
+            <li><a href="download.html">Download</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-item">
+          <button
+            class="nav-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="dropdown-about"
+          >
+            About the Trust
+          </button>
+          <ul class="dropdown" id="dropdown-about">
+            <li><a href="about.html">About</a></li>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="staff-board.html">Board</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="volunteers.html">Volunteers</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
         <a href="blog.html">Blog</a>
         <a class="nav-contact" href="contact.html">Get in touch</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="page-hero" aria-labelledby="page-title">
       <div class="hero-slides" aria-hidden="true">
         <div class="hero-slide s1"></div>
@@ -628,16 +868,17 @@
     <nav class="subnav" aria-label="Our work sections">
       <div class="container">
         <ul>
-          <li><a href="methods.html">Methods</a></li>
-          <li><a href="locations.html" class="active" aria-current="page">Locations</a></li>
-          <li><a href="tools.html">Tools</a></li>
-          <li><a href="with-us.html">Work With Us</a></li>
+          <li><a href="/methods">Methods</a></li>
+          <li><a aria-current="page" class="active" href="/locations">Locations</a></li>
+          <li><a href="/tools">Tools</a></li>
+          <li><a href="/with-us">Work With Us</a></li>
         </ul>
       </div>
     </nav>
 
-    <section class="overview">
+    <section class="overview" aria-labelledby="overview-title">
       <div class="container reveal">
+        <h2 id="overview-title" class="sr-only">Overview</h2>
         <p class="overview-text">
           Map Kibera was born in the Kibera slum of Nairobi, but we've grown to connect
           communities across Nairobi and Kenya. We work in marginalized communities
@@ -661,7 +902,7 @@
           </div>
           <p>Zoom and drag the map to explore the area.</p>
         </div>
-        <div class="map" id="map-kibera" role="application" aria-label="Map of Kibera"></div>
+        <div class="map reveal" id="map-kibera" role="region" aria-label="Map of Kibera"></div>
       </div>
     </section>
 
@@ -674,7 +915,7 @@
           </div>
           <p>Zoom and drag the map to explore the area.</p>
         </div>
-        <div class="map" id="map-mathare" role="application" aria-label="Map of Mathare"></div>
+        <div class="map reveal" id="map-mathare" role="region" aria-label="Map of Mathare"></div>
       </div>
     </section>
 
@@ -687,31 +928,50 @@
           </div>
           <p>Zoom and drag the map to explore the area.</p>
         </div>
-        <div class="map" id="map-mukuru" role="application" aria-label="Map of Mukuru"></div>
+        <div class="map reveal" id="map-mukuru" role="region" aria-label="Map of Mukuru"></div>
       </div>
     </section>
 
-    <section class="cta">
+    <section class="cta" aria-labelledby="cta-title">
       <div class="container cta-inner">
         <div>
-          <h2>Want to work with Map Kibera?</h2>
+          <h2 id="cta-title">Want to work with Map Kibera?</h2>
           <p>Get in touch and tell us what you have in mind.</p>
         </div>
-        <a class="button button-dark" href="with-us.html">Work with us <span aria-hidden="true">→</span></a>
+        <a class="button button-dark" href="/with-us">Work with us <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
-    <section class="newsletter">
+    <section class="newsletter" aria-labelledby="newsletter-title">
       <div class="container newsletter-inner">
         <div>
           <p class="eyebrow">Stay connected</p>
-          <h2>Subscribe to our mailing list.</h2>
+          <h2 id="newsletter-title">Subscribe to our mailing list.</h2>
           <p>News and stories from our community work.</p>
         </div>
-        <form class="newsletter-form" action="https://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d" method="post" target="_blank">
+
+        <form
+          class="newsletter-form"
+          action="https://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d"
+          method="post"
+          target="_blank"
+          aria-label="Newsletter signup"
+        >
           <label class="sr-only" for="mce-EMAIL">Email address</label>
-          <input type="email" name="EMAIL" id="mce-EMAIL" placeholder="Your email address" required>
+          <input
+            id="mce-EMAIL"
+            type="email"
+            name="EMAIL"
+            placeholder="Your email address"
+            autocomplete="email"
+            required
+          >
           <button class="button" type="submit">Subscribe</button>
+
+          <!-- Mailchimp honeypot -->
+          <div aria-hidden="true" style="position:absolute;left:-5000px;">
+            <input type="text" name="b_d96a4d401d5545ac3b07d7da4_97ff270c9d" tabindex="-1" value="">
+          </div>
         </form>
       </div>
     </section>
@@ -721,9 +981,9 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
-          <a class="brand" href="index.html" aria-label="Map Kibera home">
+          <a aria-label="Map Kibera home" class="brand" href="/">
             <span class="brand-logo">
-              <img src="logo.jpeg" alt="Map Kibera" width="150" height="70">
+              <img src="logo.jpeg" alt="" width="150" height="70" loading="lazy" decoding="async">
             </span>
           </a>
           <p>Community-led mapping, media, and advocacy in Nairobi, Kenya.</p>
@@ -731,17 +991,17 @@
         </div>
 
         <div class="footer-column">
-          <h3><a href="work.html">Our Work</a></h3>
-          <a href="work.html">Work</a>
-          <a href="methods.html">Methods</a>
-          <a href="locations.html">Locations</a>
-          <a href="tools.html">Tools</a>
-          <a href="with-us.html">Work With Us</a>
+          <h3><a href="/work">Our Work</a></h3>
+          <a href="/work">Work</a>
+          <a href="/methods">Methods</a>
+          <a href="/locations">Locations</a>
+          <a href="/tools">Tools</a>
+          <a href="/with-us">Work With Us</a>
         </div>
 
         <div class="footer-column">
-          <h3><a href="theme.html">Themes / Data</a></h3>
-          <a href="theme.html">About</a>
+          <h3><a href="/theme">Themes / Data</a></h3>
+          <a href="/theme">About</a>
           <a href="security.html">Security</a>
           <a href="watsan.html">Water Sanitation</a>
           <a href="health.html">Health</a>
@@ -777,44 +1037,109 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // Mobile menu
     const menuButton = document.querySelector(".menu-toggle");
     const nav = document.querySelector("#primary-nav");
+    const navItems = document.querySelectorAll(".nav-item");
+
+    function closeAllDropdowns() {
+      navItems.forEach((item) => {
+        item.classList.remove("open");
+        const trigger = item.querySelector(".nav-trigger");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    function closeMobileNav(returnFocus = false) {
+      const wasOpen = nav.classList.contains("open");
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+      if (returnFocus && wasOpen) menuButton.focus();
+    }
 
     menuButton.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+      if (isOpen) {
+        const firstFocusable = nav.querySelector("a, button");
+        if (firstFocusable) firstFocusable.focus();
+      }
     });
 
-    // Maps (same coordinates and zoom as the original site)
+    navItems.forEach((item) => {
+      const trigger = item.querySelector(".nav-trigger");
+      trigger.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("open");
+        closeAllDropdowns();
+        item.classList.toggle("open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".nav-item")) {
+        closeAllDropdowns();
+      }
+      if (
+        !event.target.closest("#primary-nav") &&
+        !event.target.closest(".menu-toggle")
+      ) {
+        closeMobileNav();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeAllDropdowns();
+        closeMobileNav(true);
+      }
+    });
+
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a") && window.innerWidth <= 850) {
+        closeMobileNav();
+      }
+    });
+
+    // Maps — same coordinates and zoom as the original site
     const locations = [
       { id: "map-kibera",  name: "Kibera",  lat: -1.311,  lon: 36.7863, zoom: 15 },
       { id: "map-mathare", name: "Mathare", lat: -1.2591, lon: 36.8652, zoom: 15 },
       { id: "map-mukuru",  name: "Mukuru",  lat: -1.3132, lon: 36.8637, zoom: 15 }
     ];
 
-    locations.forEach((place) => {
-      const map = L.map(place.id, { scrollWheelZoom: false })
-        .setView([place.lat, place.lon], place.zoom);
+    if (window.L) {
+      locations.forEach((place) => {
+        const mapEl = document.getElementById(place.id);
+        if (!mapEl) return;
 
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      }).addTo(map);
+        const map = L.map(place.id, { scrollWheelZoom: false })
+          .setView([place.lat, place.lon], place.zoom);
 
-      L.marker([place.lat, place.lon])
-        .addTo(map)
-        .bindPopup("<strong>" + place.name + "</strong><br>Map Kibera work area");
-    });
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        L.marker([place.lat, place.lon])
+          .addTo(map)
+          .bindPopup("<strong>" + place.name + "</strong><br>Map Kibera work area");
+      });
+    }
 
     // Scroll reveal
     const revealItems = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
+      const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in");
-            observer.unobserve(entry.target);
+            obs.unobserve(entry.target);
           }
         });
       }, { threshold: 0.12 });
@@ -823,5 +1148,7 @@
       revealItems.forEach((el) => el.classList.add("in"));
     }
   </script>
+
+  <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="893ab6fb-4257-45ec-b50f-b3e7ad8fd18a" data-app-host="app.netlify.com" data-account-tier="free"></script>
 </body>
 </html>
