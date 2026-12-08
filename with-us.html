@@ -53,7 +53,6 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 88px;
     }
 
     body {
@@ -322,14 +321,6 @@
       background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.68) 55%, rgba(0,0,0,.4) 100%);
     }
 
-    .page-hero::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 6px;
-      background: var(--orange);
-    }
-
     .hero-content {
       position: relative;
       z-index: 1;
@@ -351,45 +342,6 @@
       margin: 22px 0 0;
       color: rgba(255,255,255,.88);
       font-size: clamp(1.02rem, 2vw, 1.2rem);
-    }
-
-    /* Sub navigation (black sticky — matches Locations and Tools) */
-    .subnav {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      background: var(--black);
-      border-bottom: 1px solid rgba(255,255,255,.12);
-    }
-
-    .subnav ul {
-      display: flex;
-      gap: 8px;
-      margin: 0;
-      padding: 12px 0;
-      list-style: none;
-      overflow-x: auto;
-      scrollbar-width: thin;
-    }
-
-    .subnav a {
-      display: block;
-      padding: 9px 18px;
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 999px;
-      color: rgba(255,255,255,.9);
-      font-size: .88rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background .2s, color .2s, border-color .2s;
-    }
-
-    .subnav a:hover,
-    .subnav a.active {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: var(--black);
     }
 
     /* Main content */
@@ -869,17 +821,6 @@
         </div>
       </div>
     </section>
-
-    <nav class="subnav" aria-label="Our work sections">
-      <div class="container">
-        <ul>
-          <li><a href="/methods">Methods</a></li>
-          <li><a href="/locations">Locations</a></li>
-          <li><a href="/tools">Tools</a></li>
-          <li><a aria-current="page" class="active" href="/with-us">Work With Us</a></li>
-        </ul>
-      </div>
-    </nav>
 
     <div class="container main-content">
       <section class="content-card reveal" aria-labelledby="collab-title">
