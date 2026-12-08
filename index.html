@@ -2,21 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- This site is hosted on Netlify. Anyone can build and deploy a site
-       like this one for free: https://netlify.new/ -->
+  <!-- Hosted on Netlify. Build/deploy for free: https://netlify.new/ -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
 
   <title>Map Kibera — Making the Invisible Visible</title>
   <meta name="description" content="Map Kibera works with communities in Kibera, Mathare, and Mukuru through citizen mapping, media, and advocacy.">
 
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Map Kibera — Making the Invisible Visible">
+  <meta property="og:description" content="Community-led mapping, media, and advocacy in Kibera, Mathare, and Mukuru, Nairobi.">
+  <meta property="og:image" content="logo.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="logo.jpeg">
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="preload" as="image" href="1.jpg" fetchpriority="high">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
   <script>
     document.documentElement.classList.add("js");
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "Map Kibera Trust",
+    "description": "Community-led mapping, media, and advocacy in Kibera, Mathare, and Mukuru, Nairobi.",
+    "sameAs": ["https://twitter.com/mapkibera"]
+  }
   </script>
 
   <style>
@@ -51,8 +68,10 @@
       line-height: 1.6;
     }
 
-    img { display: block; max-width: 100%; }
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
+
+    h1, h2, h3 { text-wrap: balance; }
 
     .sr-only {
       position: absolute;
@@ -65,6 +84,23 @@
       white-space: nowrap;
       border: 0;
     }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--orange);
+      color: var(--black);
+      font-weight: 800;
+      text-decoration: none;
+      transform: translateY(-200%);
+      transition: transform .2s ease;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
 
     .container {
       width: min(var(--max-width), calc(100% - 40px));
@@ -676,14 +712,14 @@
 
       .nav-links {
         position: absolute;
-        top: 82px;
+        top: calc(100% + 6px);
         right: 20px;
         left: 20px;
         display: none;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        max-height: calc(100vh - 100px);
+        max-height: calc(100dvh - 100px);
         overflow-y: auto;
         padding: 12px;
         border: 1px solid rgba(255,255,255,.2);
@@ -744,7 +780,7 @@
     @media (max-width: 560px) {
       .container { width: min(100% - 28px, var(--max-width)); }
       .brand-logo { width: 120px; height: 56px; }
-      .hero { min-height: 680px; }
+      .hero { min-height: max(620px, 100svh); }
       .hero-content { padding: 130px 0 90px; }
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 245px; }
@@ -788,11 +824,13 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="Map Kibera home">
+      <a aria-label="Map Kibera home" class="brand" href="/">
         <span class="brand-logo">
-          <img src="logo.jpeg" alt="Map Kibera" width="150" height="70">
+          <img src="logo.jpeg" alt="" width="150" height="70" decoding="async" fetchpriority="high">
         </span>
       </a>
 
@@ -807,27 +845,39 @@
       </button>
 
       <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
-        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a aria-current="page" class="active" href="/">Home</a>
 
         <div class="nav-item">
-          <button class="nav-trigger" type="button" aria-expanded="false">
+          <button
+            class="nav-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="dropdown-work"
+          >
             Our Work
           </button>
-          <ul class="dropdown">
-            <li><a href="work.html">Overview</a></li>
-            <li><a href="methods.html">Methods</a></li>
-            <li><a href="locations.html">Locations</a></li>
-            <li><a href="tools.html">Tools</a></li>
-            <li><a href="with-us.html">Work With Us</a></li>
+          <ul class="dropdown" id="dropdown-work">
+            <li><a href="/work">Overview</a></li>
+            <li><a href="/methods">Methods</a></li>
+            <li><a href="/locations">Locations</a></li>
+            <li><a href="/tools">Tools</a></li>
+            <li><a href="/with-us">Work With Us</a></li>
           </ul>
         </div>
 
         <div class="nav-item">
-          <button class="nav-trigger" type="button" aria-expanded="false">
+          <button
+            class="nav-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="dropdown-themes"
+          >
             Themes
           </button>
-          <ul class="dropdown">
-            <li><a href="theme.html">Overview</a></li>
+          <ul class="dropdown" id="dropdown-themes">
+            <li><a href="/theme">Overview</a></li>
             <li><a href="security.html">Security</a></li>
             <li><a href="watsan.html">Water Sanitation</a></li>
             <li><a href="health.html">Health</a></li>
@@ -838,10 +888,16 @@
         </div>
 
         <div class="nav-item">
-          <button class="nav-trigger" type="button" aria-expanded="false">
+          <button
+            class="nav-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="dropdown-about"
+          >
             About the Trust
           </button>
-          <ul class="dropdown">
+          <ul class="dropdown" id="dropdown-about">
             <li><a href="about.html">About</a></li>
             <li><a href="members.html">Members</a></li>
             <li><a href="staff-board.html">Board</a></li>
@@ -859,7 +915,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-slides" aria-hidden="true">
         <div class="hero-slide s1"></div>
@@ -877,7 +933,7 @@
             and make information a tool for change.
           </p>
           <div class="button-row">
-            <a class="button" href="work.html">
+            <a class="button" href="/work">
               Explore our work <span aria-hidden="true">→</span>
             </a>
             <a class="button button-outline" href="about.html">About Map Kibera</a>
@@ -897,9 +953,9 @@
           Kibera was a blank spot on the map until November 2009, when young
           Kiberans created the first free and open digital map of their community.
           Since then, Map Kibera has grown into a community information project
-          working in <a href="locations.html#kibera">Kibera</a>,
-          <a href="locations.html#mathare">Mathare</a>, and
-          <a href="locations.html#mukuru">Mukuru</a>.
+          working in <a href="/locations#kibera">Kibera</a>,
+          <a href="/locations#mathare">Mathare</a>, and
+          <a href="/locations#mukuru">Mukuru</a>.
         </p>
       </div>
     </section>
@@ -923,7 +979,7 @@
               Residents map the places and services that matter, building a
               shared picture of their neighborhoods.
             </p>
-            <a class="text-link" href="tools.html#mapping">Explore mapping →</a>
+            <a class="text-link" href="/tools#mapping">Explore mapping →</a>
           </article>
 
           <article class="card reveal">
@@ -933,7 +989,7 @@
               Community journalists tell local stories and bring perspectives
               that are too often overlooked.
             </p>
-            <a class="text-link" href="tools.html#voice">Explore citizen media →</a>
+            <a class="text-link" href="/tools#voice">Explore citizen media →</a>
           </article>
 
           <article class="card reveal">
@@ -943,7 +999,7 @@
               We connect community-generated information with conversations
               and decisions that shape people’s lives.
             </p>
-            <a class="text-link" href="methods.html">Explore our methods →</a>
+            <a class="text-link" href="/methods">Explore our methods →</a>
           </article>
         </div>
       </div>
@@ -963,7 +1019,7 @@
             <li>Mathare</li>
             <li>Mukuru</li>
           </ul>
-          <a class="text-link" href="theme.html">Explore community data →</a>
+          <a class="text-link" href="/theme">Explore community data →</a>
         </div>
 
         <div
@@ -1014,6 +1070,7 @@
           action="https://mapkibera.us7.list-manage1.com/subscribe/post?u=d96a4d401d5545ac3b07d7da4&amp;id=97ff270c9d"
           method="post"
           target="_blank"
+          aria-label="Newsletter signup"
         >
           <label class="sr-only" for="email">Email address</label>
           <input
@@ -1025,6 +1082,11 @@
             required
           >
           <button class="button" type="submit">Subscribe</button>
+
+          <!-- Mailchimp honeypot -->
+          <div aria-hidden="true" style="position:absolute;left:-5000px;">
+            <input type="text" name="b_d96a4d401d5545ac3b07d7da4_97ff270c9d" tabindex="-1" value="">
+          </div>
         </form>
       </div>
     </section>
@@ -1034,9 +1096,9 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
-          <a class="brand" href="index.html" aria-label="Map Kibera home">
+          <a aria-label="Map Kibera home" class="brand" href="/">
             <span class="brand-logo">
-              <img src="logo.jpeg" alt="Map Kibera" width="150" height="70" loading="lazy">
+              <img src="logo.jpeg" alt="" width="150" height="70" loading="lazy" decoding="async">
             </span>
           </a>
           <p>Community-led mapping, media, and advocacy in Nairobi, Kenya.</p>
@@ -1044,16 +1106,16 @@
 
         <div class="footer-column">
           <h3>Our work</h3>
-          <a href="work.html">Overview</a>
-          <a href="methods.html">Methods</a>
-          <a href="locations.html">Locations</a>
-          <a href="tools.html">Tools</a>
-          <a href="with-us.html">Work with us</a>
+          <a href="/work">Overview</a>
+          <a href="/methods">Methods</a>
+          <a href="/locations">Locations</a>
+          <a href="/tools">Tools</a>
+          <a href="/with-us">Work with us</a>
         </div>
 
         <div class="footer-column">
           <h3>Themes &amp; data</h3>
-          <a href="theme.html">Overview</a>
+          <a href="/theme">Overview</a>
           <a href="security.html">Security</a>
           <a href="watsan.html">Water &amp; sanitation</a>
           <a href="health.html">Health</a>
@@ -1097,6 +1159,22 @@
     const nav = document.querySelector("#primary-nav");
     const navItems = document.querySelectorAll(".nav-item");
 
+    function closeAllDropdowns() {
+      navItems.forEach((item) => {
+        item.classList.remove("open");
+        const trigger = item.querySelector(".nav-trigger");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    function closeMobileNav(returnFocus = false) {
+      const wasOpen = nav.classList.contains("open");
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+      if (returnFocus && wasOpen) menuButton.focus();
+    }
+
     menuButton.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", String(isOpen));
@@ -1104,6 +1182,10 @@
         "aria-label",
         isOpen ? "Close navigation menu" : "Open navigation menu"
       );
+      if (isOpen) {
+        const firstFocusable = nav.querySelector("a, button");
+        if (firstFocusable) firstFocusable.focus();
+      }
     });
 
     navItems.forEach((item) => {
@@ -1111,13 +1193,7 @@
 
       trigger.addEventListener("click", () => {
         const willOpen = !item.classList.contains("open");
-
-        navItems.forEach((navItem) => {
-          navItem.classList.remove("open");
-          navItem.querySelector(".nav-trigger")
-            .setAttribute("aria-expanded", "false");
-        });
-
+        closeAllDropdowns();
         item.classList.toggle("open", willOpen);
         trigger.setAttribute("aria-expanded", String(willOpen));
       });
@@ -1125,33 +1201,26 @@
 
     document.addEventListener("click", (event) => {
       if (!event.target.closest(".nav-item")) {
-        navItems.forEach((item) => {
-          item.classList.remove("open");
-          item.querySelector(".nav-trigger")
-            .setAttribute("aria-expanded", "false");
-        });
+        closeAllDropdowns();
+      }
+      if (
+        !event.target.closest("#primary-nav") &&
+        !event.target.closest(".menu-toggle")
+      ) {
+        closeMobileNav();
       }
     });
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
-        navItems.forEach((item) => {
-          item.classList.remove("open");
-          item.querySelector(".nav-trigger")
-            .setAttribute("aria-expanded", "false");
-        });
-
-        nav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation menu");
+        closeAllDropdowns();
+        closeMobileNav(true);
       }
     });
 
     nav.addEventListener("click", (event) => {
       if (event.target.closest("a") && window.innerWidth <= 850) {
-        nav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation menu");
+        closeMobileNav();
       }
     });
 
@@ -1177,11 +1246,11 @@
     const revealItems = document.querySelectorAll(".reveal");
 
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries, observer) => {
+      const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in");
-            observer.unobserve(entry.target);
+            obs.unobserve(entry.target);
           }
         });
       }, { threshold: 0.15 });
@@ -1191,5 +1260,7 @@
       revealItems.forEach((element) => element.classList.add("in"));
     }
   </script>
+
+  <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="893ab6fb-4257-45ec-b50f-b3e7ad8fd18a" data-app-host="app.netlify.com" data-account-tier="free"></script>
 </body>
 </html>
