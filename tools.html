@@ -57,7 +57,6 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 88px;
     }
 
     body {
@@ -304,9 +303,7 @@
       animation: hero-slide 24s linear infinite;
     }
 
-    /* Using the same hero set as the Home and Locations pages,
-       because they are known to exist on the deploy. Swap to
-       5.jpg–8.jpg only if those files are uploaded. */
+    /* 1–4.jpg are known to exist on the deploy (used on Home and Locations). */
     .hero-slide.s1 { background-image: url("1.jpg"); }
     .hero-slide.s2 { background-image: url("2.jpg"); animation-delay: 6s; }
     .hero-slide.s3 { background-image: url("3.jpg"); animation-delay: 12s; }
@@ -326,14 +323,6 @@
       inset: 0;
       z-index: -1;
       background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.68) 55%, rgba(0,0,0,.4) 100%);
-    }
-
-    .page-hero::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 6px;
-      background: var(--orange);
     }
 
     .hero-content {
@@ -357,45 +346,6 @@
       margin: 22px 0 0;
       color: rgba(255,255,255,.88);
       font-size: clamp(1.02rem, 2vw, 1.2rem);
-    }
-
-    /* Sub navigation */
-    .subnav {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      background: var(--black);
-      border-bottom: 1px solid rgba(255,255,255,.12);
-    }
-
-    .subnav ul {
-      display: flex;
-      gap: 8px;
-      margin: 0;
-      padding: 12px 0;
-      list-style: none;
-      overflow-x: auto;
-      scrollbar-width: thin;
-    }
-
-    .subnav a {
-      display: block;
-      padding: 9px 18px;
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 999px;
-      color: rgba(255,255,255,.9);
-      font-size: .88rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background .2s, color .2s, border-color .2s;
-    }
-
-    .subnav a:hover,
-    .subnav a.active {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: var(--black);
     }
 
     /* Page content */
@@ -434,7 +384,7 @@
 
     .content-section {
       padding: 30px 0 55px;
-      scroll-margin-top: 88px;
+      scroll-margin-top: 30px;
     }
 
     .content-section h2 {
@@ -1037,17 +987,6 @@
         </div>
       </div>
     </section>
-
-    <nav class="subnav" aria-label="Our work sections">
-      <div class="container">
-        <ul>
-          <li><a href="/methods">Methods</a></li>
-          <li><a href="/locations">Locations</a></li>
-          <li><a aria-current="page" class="active" href="/tools">Tools</a></li>
-          <li><a href="/with-us">Work With Us</a></li>
-        </ul>
-      </div>
-    </nav>
 
     <div class="container page-content">
       <nav class="jump-links reveal" aria-label="Jump to a tools section">
